@@ -1,0 +1,6 @@
+Homepage visual update
+- Replaced the generated village illustration with the supplied animated winter landscape video.
+- Video is stored at assets/colorado-winter-homepage.mp4 (H.264 MP4 for broad browser support).
+- It autoplays muted, loops, and uses playsinline for mobile.
+- Existing title, lights, ticket interaction, navigation, and story chapters remain in place.
+- The previous hero village/deer/bow visuals are hidden on the homepage.

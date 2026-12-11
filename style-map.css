@@ -1,0 +1,3560 @@
+:root {
+  --snow: #ffffff;
+  --ivory: #F8F5EF;
+  --beige: #E9DFD0;
+  --red: #A52432;
+  --red-deep: #8E1D2A;
+  --green: #334B35;
+  --brown: #96745C;
+  --ink: #514337;
+  --muted: #897C6F;
+  --winter-blue: #EAF1F5;
+  --line: rgba(150, 116, 92, .28);
+  --serif: "Cormorant Garamond", Georgia, serif;
+  --sans: "DM Sans", Arial, sans-serif;
+  --script: "Caveat", cursive;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; background: var(--snow); }
+body {
+  margin: 0;
+  min-width: 320px;
+  overflow-x: hidden;
+  color: var(--ink);
+  background: var(--snow);
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 1.65;
+}
+button, input { font: inherit; }
+button, a { -webkit-tap-highlight-color: transparent; }
+a { color: inherit; }
+img { max-width: 100%; height: auto; }
+[hidden] { display: none !important; }
+
+.skip-link {
+  position: fixed;
+  z-index: 1000;
+  top: 10px;
+  left: 10px;
+  padding: 10px 14px;
+  transform: translateY(-160%);
+  border-radius: 4px;
+  color: #fff;
+  background: var(--green);
+}
+.skip-link:focus { transform: translateY(0); }
+:focus-visible { outline: 3px solid #B35B62; outline-offset: 4px; }
+
+.site-header {
+  position: sticky;
+  z-index: 50;
+  top: 0;
+  display: flex;
+  min-height: 82px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  padding: 14px clamp(20px, 6vw, 88px);
+  border-bottom: 1px solid rgba(150, 116, 92, .15);
+  background: rgba(255, 255, 255, .91);
+  backdrop-filter: blur(12px);
+}
+.brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; flex: 0 0 auto; }
+.brand-seal {
+  display: grid;
+  width: 37px;
+  height: 37px;
+  place-items: center;
+  border: 1px solid rgba(165, 36, 50, .38);
+  border-radius: 50%;
+  color: var(--red);
+  font-size: 21px;
+}
+.brand-copy { display: grid; line-height: 1.12; letter-spacing: 2px; }
+.brand-copy strong { color: var(--green); font-size: 10px; font-weight: 700; }
+.brand-copy small { margin-top: 4px; color: var(--brown); font-size: 8px; letter-spacing: 2.1px; }
+.main-nav { display: flex; align-items: center; justify-content: center; gap: clamp(15px, 2.7vw, 42px); }
+.main-nav a {
+  position: relative;
+  padding: 8px 0;
+  color: #716458;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .04em;
+  text-decoration: none;
+  transition: color .2s ease;
+}
+.main-nav a::after {
+  position: absolute;
+  right: 0;
+  bottom: 2px;
+  left: 0;
+  height: 1px;
+  transform: scaleX(0);
+  transform-origin: left;
+  background: var(--red);
+  content: "";
+  transition: transform .2s ease;
+}
+.main-nav a:hover { color: var(--red); }
+.main-nav a:hover::after { transform: scaleX(1); }
+.sound-toggle {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border: 1px solid rgba(150, 116, 92, .32);
+  border-radius: 999px;
+  color: var(--green);
+  background: transparent;
+  cursor: pointer;
+  font-size: 10px;
+  letter-spacing: .06em;
+  transition: background .2s ease, border-color .2s ease;
+}
+.sound-toggle:hover, .sound-toggle[aria-pressed="true"] { border-color: var(--red); background: #FBF6F2; }
+.sound-icon { color: var(--red); font-size: 15px; }
+.menu-toggle { display: none; }
+
+.snow-canvas {
+  position: fixed;
+  z-index: 9;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: .46;
+}
+
+#main { position: relative; isolation: isolate; }
+.rail-system { position: absolute; z-index: 5; inset: 0; overflow: visible; pointer-events: none; }
+.rail-svg { position: absolute; inset: 0; display: block; width: 100%; height: 100%; overflow: visible; }
+.rail-shadow { fill: none; stroke: #E9DFD0; stroke-width: 25; stroke-linecap: round; opacity: .22; }
+.rail-sleepers { fill: none; stroke: #A86139; stroke-width: 8; stroke-linecap: butt; opacity: .94; }
+.rail-line { fill: none; stroke: #A7A9AC; stroke-width: 4.5; stroke-linecap: round; opacity: .98; }
+.rail-guide { fill: none; stroke: transparent; stroke-width: 1; pointer-events: none; }
+.train-marker {
+  position: absolute;
+  z-index: 6;
+  top: 0;
+  left: 0;
+  width: clamp(145px, 17vw, 245px);
+  transform: translate(-50%, -50%);
+  transform-origin: 50% 50%;
+  will-change: left, top, transform;
+  filter: drop-shadow(0 7px 5px rgba(74, 54, 39, .12));
+}
+.train-marker svg { display: block; width: 100%; height: auto; overflow: visible; }
+.train-marker .wheel { transform-box: fill-box; transform-origin: center; animation: wheel-turn 1.1s linear infinite; }
+.train-marker .train-smoke { animation: smoke-rise 2.3s ease-out infinite; transform-origin: 120px -84px; }
+.train-marker .train-smoke circle:nth-child(2) { animation: smoke-puff 2.3s ease-out .35s infinite; }
+.train-marker .train-smoke circle:nth-child(3) { animation: smoke-puff 2.3s ease-out .7s infinite; }
+@keyframes wheel-turn { to { transform: rotate(360deg); } }
+@keyframes smoke-rise { 0% { opacity: .72; transform: translate(0, 3px) scale(.86); } 70% { opacity: .18; transform: translate(13px, -18px) scale(1.1); } 100% { opacity: 0; transform: translate(18px, -28px) scale(1.18); } }
+@keyframes smoke-puff { 0% { opacity: .62; } 65% { opacity: .12; } 100% { opacity: 0; } }
+
+.chapter { position: relative; z-index: 4; overflow: hidden; scroll-margin-top: 88px; }
+.story-copy { position: relative; z-index: 8; }
+.chapter-label, .eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 21px;
+  color: var(--red);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .22em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+.chapter-label span { display: inline-grid; width: 28px; height: 28px; place-items: center; border: 1px solid rgba(165,36,50,.32); border-radius: 50%; font-family: var(--serif); font-size: 14px; letter-spacing: 0; }
+.chapter h2 {
+  margin: 0;
+  color: #4B3E33;
+  font-family: var(--serif);
+  font-size: clamp(44px, 6.2vw, 82px);
+  font-weight: 500;
+  line-height: .92;
+  letter-spacing: -.035em;
+}
+.chapter h2 em { color: var(--red); font-weight: 500; }
+.chapter p { max-width: 480px; }
+.handwritten { color: var(--red); font-family: var(--script); font-size: 29px; font-weight: 600; line-height: 1.05; }
+
+/* 01 — opening page */
+.hero {
+  min-height: 880px;
+  padding: 90px clamp(25px, 9vw, 135px) 88px;
+  background:
+    radial-gradient(ellipse at 78% 67%, rgba(234,241,245,.38), transparent 34%),
+    var(--snow);
+}
+.hero-copy { position: relative; z-index: 10; width: min(690px, 66%); padding-top: 20px; }
+.hero-hoho { display: block; width: 138px; height: 96px; object-fit: contain; object-position: left center; margin: 0 0 14px -8px; mix-blend-mode: multiply; }
+.hero .eyebrow { margin-bottom: 19px; }
+.hero h1 {
+  margin: 0;
+  color: var(--green);
+  font-family: var(--serif);
+  font-size: clamp(62px, 8.6vw, 116px);
+  font-weight: 500;
+  letter-spacing: -.055em;
+  line-height: .82;
+}
+.hero h1 em { color: var(--red); font-weight: 500; }
+.hero-intro { max-width: 440px; margin: 30px 0 26px; color: #74675B; font-family: var(--serif); font-size: clamp(19px, 2vw, 25px); line-height: 1.24; }
+.hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; }
+.ticket-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 50px;
+  padding: 10px 18px;
+  border: 1px dashed rgba(165,36,50,.65);
+  border-radius: 3px;
+  color: var(--red);
+  background: #FFFCF8;
+  cursor: pointer;
+  font-family: var(--serif);
+  font-size: 18px;
+  transition: transform .2s ease, background .2s ease;
+}
+.ticket-button:hover { transform: translateY(-2px); background: #FAF1EA; }
+.ticket-star { font-size: 18px; }
+.ticket-arrow { margin-left: 6px; font-family: var(--sans); font-size: 15px; }
+.hero-note { color: #A09385; font-size: 8px; font-weight: 700; letter-spacing: .16em; }
+.hero-bow { position: absolute; z-index: 2; top: 116px; right: 13%; width: clamp(80px, 10vw, 140px); mix-blend-mode: multiply; transform: rotate(8deg); }
+.hero-deer { position: absolute; z-index: 2; right: 7%; bottom: 102px; width: clamp(150px, 19vw, 235px); mix-blend-mode: multiply; }
+.hero-snowdrift { position: absolute; z-index: 1; right: -5%; bottom: -42px; left: -5%; height: 210px; background: #F8F5EF; clip-path: ellipse(65% 47% at 50% 72%); }
+.hero-bottomline { position: absolute; z-index: 8; right: clamp(25px, 8vw, 115px); bottom: 30px; left: clamp(25px, 8vw, 115px); display: flex; justify-content: space-between; gap: 16px; color: #A29385; font-size: 8px; font-weight: 700; letter-spacing: .15em; }
+.hero-bottomline a { color: var(--red); text-decoration: none; }
+.boarding-ticket {
+  position: relative;
+  z-index: 11;
+  width: min(490px, 100%);
+  margin-top: 22px;
+  padding: 19px 22px 18px;
+  border: 1px solid #D8C5B0;
+  background: #FBF7F0;
+  box-shadow: 0 12px 24px rgba(97,70,47,.07);
+  animation: ticket-unfold .45s ease both;
+}
+@keyframes ticket-unfold { from { opacity: 0; transform: translateY(12px) rotate(-1deg); } to { opacity: 1; transform: translateY(0) rotate(0); } }
+.ticket-topline { display: flex; justify-content: space-between; padding-bottom: 9px; border-bottom: 1px dashed #CDB59B; color: var(--red); font-size: 8px; font-weight: 700; letter-spacing: .17em; }
+.ticket-details { display: flex; gap: 26px; padding: 14px 0 9px; }
+.ticket-details div { display: grid; }
+.ticket-details small { color: #9D8C7D; font-size: 8px; font-weight: 700; letter-spacing: .12em; }
+.ticket-details strong { color: var(--green); font-family: var(--serif); font-size: 22px; font-weight: 600; }
+.boarding-ticket p { margin: 4px 0 13px; color: #74675B; font-family: var(--serif); font-size: 17px; }
+.ticket-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 17px; }
+.text-button { padding: 3px 0; border: 0; color: #847366; background: transparent; cursor: pointer; font-size: 9px; text-decoration: underline; text-underline-offset: 3px; }
+.ticket-start { margin-left: auto; padding: 8px 12px; border: 0; color: white; background: var(--red); cursor: pointer; font-size: 10px; font-weight: 700; letter-spacing: .05em; }
+.ticket-start:hover { background: var(--red-deep); }
+
+/* 02 — the forest */
+.forest-scene { min-height: 940px; padding: 150px clamp(25px, 10vw, 145px) 90px; background: var(--ivory); }
+.forest-mountains { position: absolute; top: 0; right: 0; left: 0; height: 48%; opacity: .94; }
+.forest-mountains svg { width: 100%; height: 100%; }
+.forest-copy { max-width: 465px; padding-top: 20px; }
+.forest-copy h2 { color: var(--green); }
+.forest-copy > p:not(.chapter-label) { margin: 27px 0 0; color: #756A5E; font-family: var(--serif); font-size: 20px; line-height: 1.38; }
+.forest-copy .forest-whisper { margin-top: 22px !important; }
+.forest-art { position: absolute; z-index: 2; right: -4%; bottom: -20px; width: min(105%, 1500px); max-width: none; opacity: .92; mix-blend-mode: multiply; pointer-events: none; }
+.forest-woodland-deer { position: absolute; z-index: 3; right: 9%; bottom: 120px; width: clamp(110px, 15vw, 200px); border-radius: 48% 48% 40% 40%; mix-blend-mode: multiply; }
+.forest-berries { position: absolute; z-index: 4; left: 8%; bottom: 62px; width: 135px; mix-blend-mode: multiply; }
+.forest-caption { position: absolute; z-index: 7; right: 7%; bottom: 25px; left: 7%; display: flex; justify-content: space-between; gap: 16px; color: #9A8B7C; font-size: 8px; font-weight: 700; letter-spacing: .17em; }
+
+/* 03 — the real route */
+.stops-scene { min-height: 1640px; padding: 125px clamp(20px, 8vw, 115px) 110px; background: #fff; }
+.stops-heading { max-width: 520px; margin: 0 auto 75px; text-align: center; }
+.stops-heading .chapter-label { justify-content: center; }
+.stops-heading > p:not(.chapter-label) { margin: 23px auto 0; color: #7D7064; font-family: var(--serif); font-size: 19px; line-height: 1.35; }
+.stops-heading .route-note { margin-top: 11px !important; color: var(--red) !important; font-family: var(--sans) !important; font-size: 9px !important; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; }
+.stop-list { position: relative; z-index: 8; display: grid; gap: 70px; max-width: 1100px; margin: 0 auto; }
+.stop-row { position: relative; min-height: 275px; display: flex; align-items: center; }
+.stop-row::before { position: absolute; top: 14px; left: 16px; width: 1px; height: calc(100% - 28px); background: linear-gradient(transparent, #DDCDBD 25%, #DDCDBD 75%, transparent); content: ""; }
+.stop-number { position: absolute; top: 26px; left: 0; z-index: 1; display: flex; align-items: center; gap: 11px; padding-left: 32px; color: #A39485; font-size: 8px; font-weight: 700; letter-spacing: .15em; }
+.stop-number::before { position: absolute; left: 8px; width: 17px; height: 17px; border: 1px solid var(--red); border-radius: 50%; background: #fff; content: ""; }
+.stop-number strong { color: var(--red); font-family: var(--serif); font-size: 17px; font-weight: 600; letter-spacing: 0; }
+.stop-copy { position: relative; max-width: 560px; padding-top: 38px; }
+.stop-left .stop-copy { margin-left: 31%; }
+.stop-right .stop-copy { margin-left: 8%; margin-right: 31%; }
+.stop-kicker { margin: 0 0 6px; color: var(--red); font-size: 8px; font-weight: 700; letter-spacing: .18em; }
+.stop-copy h3 { margin: 0 0 12px; color: var(--green); font-family: var(--serif); font-size: clamp(38px, 5vw, 58px); font-weight: 500; line-height: 1; letter-spacing: -.025em; }
+.stop-copy > p:not(.stop-kicker):not(.stop-note) { margin: 0; color: #77695C; font-family: var(--serif); font-size: 19px; line-height: 1.34; }
+.stop-unfold { display: inline-flex; align-items: center; gap: 12px; margin-top: 18px; padding: 0 0 5px; border: 0; border-bottom: 1px solid #D5C4B3; color: var(--red); background: transparent; cursor: pointer; font-size: 9px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; }
+.stop-unfold span { font-size: 15px; }
+.stop-note { max-width: 520px; margin: 14px 0 0; padding: 13px 16px; border-left: 2px solid var(--red); color: #6F6256; background: #FBF8F4; font-family: var(--serif); font-size: 16px; line-height: 1.42; }
+.stop-note a { color: var(--red); font-family: var(--sans); font-size: 10px; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.durango-sign { position: absolute; right: 5%; bottom: 10px; width: 170px; transform: rotate(4deg); mix-blend-mode: multiply; }
+.animas-deer { position: absolute; top: 42px; left: 2%; width: 190px; mix-blend-mode: multiply; }
+.cascade-candy { position: absolute; right: 4%; bottom: 3px; width: 165px; mix-blend-mode: multiply; }
+.stops-bow { position: absolute; z-index: 2; right: 7%; bottom: 5%; width: 125px; mix-blend-mode: multiply; opacity: .8; }
+.stops-footnote { position: absolute; right: 8%; bottom: 25px; color: #A39485; font-size: 8px; font-weight: 700; letter-spacing: .16em; }
+
+/* 04 — snowfall data */
+.almanac-scene { min-height: 1050px; padding: 125px clamp(22px, 8vw, 115px) 100px; background: var(--ivory); }
+.almanac-copy { max-width: 460px; }
+.almanac-copy h2 { color: var(--green); }
+.almanac-copy > p:not(.chapter-label) { margin: 24px 0 0; color: #776A5E; font-family: var(--serif); font-size: 20px; line-height: 1.35; }
+.almanac-illustration { position: absolute; right: 7%; bottom: 55px; width: 360px; opacity: .9; }
+.almanac-illustration svg { display: block; width: 100%; }
+.snowfall-data { position: relative; z-index: 8; width: min(700px, 58%); margin: 70px 2% 0 auto; }
+.region-switch { display: flex; gap: 24px; border-bottom: 1px solid #D8CBBB; }
+.region-tab { position: relative; padding: 10px 0 13px; border: 0; color: #998B7D; background: transparent; cursor: pointer; font-size: 9px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+.region-tab::after { position: absolute; right: 0; bottom: -1px; left: 0; height: 2px; transform: scaleX(0); background: var(--red); content: ""; transition: transform .2s ease; }
+.region-tab.is-active { color: var(--red); }
+.region-tab.is-active::after { transform: scaleX(1); }
+.chart-labels { display: flex; justify-content: space-between; gap: 16px; margin: 17px 0 10px; color: #9A8C7D; font-size: 7px; font-weight: 700; letter-spacing: .15em; }
+.snow-chart { display: grid; gap: 5px; }
+.snow-row { display: grid; grid-template-columns: minmax(115px, 1.1fr) minmax(70px, 2fr) 58px; align-items: center; gap: 13px; width: 100%; padding: 9px 6px; border: 0; border-bottom: 1px solid rgba(150,116,92,.14); text-align: left; color: #72665B; background: transparent; cursor: pointer; transition: background .18s ease, color .18s ease; }
+.snow-row:hover { background: rgba(255,255,255,.66); }
+.snow-row.is-selected { color: var(--red); background: rgba(255,255,255,.86); }
+.snow-name { font-size: 10px; font-weight: 600; }
+.snow-bar-track { position: relative; height: 10px; overflow: hidden; border-radius: 999px; background: rgba(176,194,204,.22); }
+.snow-bar { display: block; height: 100%; min-width: 5px; border-radius: inherit; background: #AFC4CF; transition: width .55s cubic-bezier(.2,.7,.1,1), background .2s ease; }
+.snow-row.is-selected .snow-bar { background: var(--red); }
+.snow-value { color: #8B7968; font-family: var(--serif); font-size: 17px; text-align: right; }
+.snow-row.is-selected .snow-value { color: var(--red); }
+.chart-readout { display: flex; align-items: flex-start; gap: 15px; min-height: 90px; margin-top: 25px; padding: 17px 0 0; border-top: 1px dashed #CDBCA9; }
+.readout-flake { color: var(--red); font-size: 26px; line-height: 1; }
+.chart-readout small { display: block; margin-bottom: 2px; color: #9A8C7D; font-size: 8px; font-weight: 700; letter-spacing: .16em; }
+.chart-readout strong { color: var(--green); font-family: var(--serif); font-size: 27px; font-weight: 600; line-height: 1; }
+.chart-readout p { margin: 5px 0 0; color: #7F7164; font-family: var(--serif); font-size: 15px; line-height: 1.2; }
+.data-note { margin: 22px 0 0; color: #97897B; font-size: 9px; line-height: 1.6; }
+.data-note a { color: var(--red); text-decoration: underline; text-underline-offset: 2px; }
+
+/* 05 — wonderland */
+.wonderland-scene { min-height: 1120px; padding: 150px clamp(24px, 9vw, 130px) 130px; background: #fff; }
+.wonderland-copy { width: min(500px, 56%); }
+.wonderland-copy h2 { color: var(--green); }
+.wonderland-copy > p:not(.chapter-label) { margin: 27px 0 0; color: #77695D; font-family: var(--serif); font-size: 20px; line-height: 1.35; }
+.wonderland-copy .handwritten { margin-top: 16px !important; font-size: 31px; }
+.discovery-illustration { position: absolute; z-index: 8; display: block; padding: 0; border: 0; background: transparent; cursor: pointer; }
+.discovery-illustration img { display: block; width: 100%; height: auto; mix-blend-mode: multiply; transition: transform .25s ease; }
+.discovery-illustration:hover img { transform: translateY(-7px) rotate(-2deg); }
+.snowman-discovery { top: 230px; right: 20%; width: clamp(150px, 20vw, 250px); }
+.gingerbread-discovery { top: 170px; right: 4%; width: clamp(125px, 16vw, 205px); }
+.discovery-spark { position: absolute; top: -10px; right: 2px; color: var(--red); font-size: 25px; transition: transform .25s ease; }
+.discovery-illustration:hover .discovery-spark { transform: rotate(25deg) scale(1.2); }
+.wonderland-gifts { position: absolute; right: 12%; bottom: 90px; width: clamp(130px, 18vw, 230px); mix-blend-mode: multiply; }
+.wonderland-tree { position: absolute; right: 35%; bottom: 70px; width: clamp(90px, 12vw, 155px); mix-blend-mode: multiply; }
+.wonderland-deer { position: absolute; right: 1%; bottom: 40px; width: clamp(170px, 21vw, 270px); mix-blend-mode: multiply; }
+.wonderland-bow { position: absolute; top: 80px; right: 31%; width: 100px; mix-blend-mode: multiply; }
+.discovery-message { position: absolute; z-index: 9; right: 16%; bottom: 34px; width: min(460px, 50%); margin: 0; color: var(--red); font-family: var(--script); font-size: 25px; line-height: 1.1; text-align: center; }
+
+/* 06 — arrival */
+.arrival-scene { min-height: 1030px; padding: 160px clamp(24px, 9vw, 130px) 120px; background: var(--ivory); }
+.arrival-copy { width: min(560px, 58%); margin-left: 29%; }
+.arrival-copy h2 { color: var(--green); }
+.arrival-copy > p:not(.chapter-label) { margin: 25px 0 0; color: #77695D; font-family: var(--serif); font-size: 20px; line-height: 1.34; }
+.north-pole-sign { position: absolute; z-index: 2; top: 80px; right: 6%; width: clamp(180px, 25vw, 315px); mix-blend-mode: multiply; transform: rotate(2deg); }
+.arrival-wishes { position: absolute; top: 50px; left: 8%; width: 180px; mix-blend-mode: multiply; }
+.arrival-candle { position: absolute; right: 6%; bottom: 90px; width: 170px; mix-blend-mode: multiply; }
+.wish-form { margin-top: 38px; max-width: 520px; }
+.wish-form label { display: block; margin-bottom: 9px; color: var(--red); font-size: 9px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+.wish-entry { display: flex; align-items: stretch; border-bottom: 1px solid #BFAE9B; }
+.wish-entry input { min-width: 0; flex: 1; padding: 12px 5px; border: 0; outline: 0; color: var(--ink); background: transparent; font-family: var(--serif); font-size: 19px; }
+.wish-entry input::placeholder { color: #B2A596; }
+.wish-entry input:focus-visible { outline: 2px solid #B35B62; outline-offset: 2px; }
+.wish-entry button { flex: 0 0 auto; padding: 12px 0 12px 16px; border: 0; color: var(--red); background: transparent; cursor: pointer; font-size: 9px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.wish-entry button:hover { color: var(--green); }
+.wish-result { max-width: 520px; margin-top: 20px; padding: 14px 17px; border-left: 2px solid var(--red); color: var(--green); background: rgba(255,255,255,.72); font-family: var(--serif); font-size: 19px; }
+.arrival-snowbank { position: absolute; right: -5%; bottom: -55px; left: -5%; height: 180px; border-radius: 50% 50% 0 0; background: #fff; }
+.back-to-top { position: absolute; z-index: 8; bottom: 33px; left: clamp(24px, 9vw, 130px); color: var(--red); font-size: 9px; font-weight: 700; letter-spacing: .13em; text-decoration: none; text-transform: uppercase; }
+.site-footer { display: grid; justify-items: center; gap: 5px; padding: 40px 20px 45px; border-top: 1px solid rgba(150,116,92,.2); color: #97897B; background: #fff; text-align: center; }
+.footer-mark { color: var(--red); font-size: 24px; }
+.site-footer p { margin: 0; color: var(--green); font-size: 9px; font-weight: 700; letter-spacing: .19em; }
+.site-footer small { font-family: var(--serif); font-size: 15px; }
+.site-footer a { margin-top: 8px; color: var(--red); font-size: 9px; font-weight: 700; letter-spacing: .1em; text-decoration: none; text-transform: uppercase; }
+
+@media (max-width: 900px) {
+  .site-header { gap: 16px; padding-inline: 24px; }
+  .main-nav { gap: 16px; }
+  .main-nav a { font-size: 10px; }
+  .hero { min-height: 830px; padding-top: 80px; }
+  .hero-copy { width: 72%; }
+  .hero-deer { right: 3%; width: 190px; }
+  .forest-art { right: -14%; width: 125%; }
+  .stop-left .stop-copy { margin-left: 26%; }
+  .stop-right .stop-copy { margin-right: 25%; }
+  .snowfall-data { width: 68%; margin-right: 0; }
+  .arrival-copy { margin-left: 24%; }
+}
+
+@media (max-width: 680px) {
+  .site-header { min-height: 72px; padding: 12px 18px; }
+  .brand-seal { width: 33px; height: 33px; font-size: 18px; }
+  .brand-copy strong { font-size: 9px; }
+  .brand-copy small { font-size: 7px; }
+  .menu-toggle { display: grid; gap: 5px; width: 39px; height: 39px; place-content: center; margin-left: auto; border: 1px solid rgba(150,116,92,.3); border-radius: 50%; background: #fff; cursor: pointer; }
+  .menu-toggle span { display: block; width: 15px; height: 1px; background: var(--green); }
+  .main-nav { position: absolute; top: 70px; right: 12px; left: 12px; display: none; align-items: stretch; gap: 0; padding: 10px 17px; border: 1px solid rgba(150,116,92,.23); background: rgba(255,255,255,.98); box-shadow: 0 12px 28px rgba(90,65,44,.08); }
+  .main-nav.is-open { display: grid; }
+  .main-nav a { padding: 12px 2px; border-bottom: 1px solid #F0E9E0; font-size: 11px; }
+  .main-nav a:last-child { border-bottom: 0; }
+  .sound-toggle { gap: 5px; padding: 7px 9px; font-size: 8px; }
+  .sound-icon { font-size: 13px; }
+  .train-marker { width: clamp(105px, 33vw, 158px); }
+  .hero { min-height: 850px; padding: 67px 24px 100px; }
+  .hero-copy { width: 100%; padding-top: 4px; }
+  .hero-hoho { width: 98px; height: 68px; margin-bottom: 7px; }
+  .hero .eyebrow { max-width: 255px; margin-bottom: 18px; font-size: 8px; line-height: 1.6; }
+  .hero h1 { max-width: 430px; font-size: clamp(51px, 13vw, 74px); }
+  .hero-intro { max-width: 340px; margin: 23px 0 21px; font-size: 19px; }
+  .ticket-button { min-height: 46px; padding: 8px 12px; font-size: 16px; }
+  .hero-note { width: 100%; margin-left: 4px; font-size: 7px; }
+  .hero-bow { top: auto; right: 5%; bottom: 220px; width: 74px; }
+  .hero-deer { right: 5%; bottom: 78px; width: 138px; }
+  .hero-bottomline { right: 19px; bottom: 18px; left: 19px; flex-wrap: wrap; font-size: 7px; }
+  .hero-bottomline span:nth-child(2) { display: none; }
+  .boarding-ticket { padding: 15px; }
+  .ticket-details { gap: 17px; }
+  .ticket-details strong { font-size: 18px; }
+  .ticket-start { margin-left: 0; }
+  .forest-scene { min-height: 900px; padding: 105px 25px 85px; }
+  .forest-copy { max-width: 370px; }
+  .forest-copy h2 { font-size: 54px; }
+  .forest-copy > p:not(.chapter-label) { font-size: 18px; }
+  .forest-art { right: -48%; bottom: -6px; width: 175%; max-width: none; }
+  .forest-woodland-deer { right: 3%; bottom: 100px; width: 125px; }
+  .forest-berries { left: 1%; bottom: 45px; width: 85px; }
+  .forest-caption { right: 17px; bottom: 16px; left: 17px; font-size: 6px; letter-spacing: .12em; }
+  .forest-caption span:last-child { max-width: 48%; text-align: right; }
+  .stops-scene { min-height: 1800px; padding: 100px 18px 105px; }
+  .stops-heading { margin-bottom: 35px; }
+  .stops-heading h2 { font-size: 57px; }
+  .stops-heading > p:not(.chapter-label) { font-size: 17px; }
+  .stop-list { gap: 25px; }
+  .stop-row { min-height: 380px; align-items: flex-start; }
+  .stop-row::before { left: 7px; }
+  .stop-number { left: -8px; top: 17px; padding-left: 30px; }
+  .stop-number::before { left: 0; }
+  .stop-left .stop-copy { width: 76%; margin: 32px 0 0 19%; padding-top: 18px; }
+  .stop-right .stop-copy { width: 76%; margin: 32px 0 0 4%; padding-top: 18px; }
+  .stop-copy h3 { font-size: 43px; }
+  .stop-copy > p:not(.stop-kicker):not(.stop-note) { font-size: 17px; }
+  .stop-unfold { font-size: 8px; }
+  .stop-note { font-size: 15px; }
+  .durango-sign { right: -2%; bottom: 8px; width: 98px; }
+  .animas-deer { top: 0; left: auto; right: -5%; width: 105px; }
+  .cascade-candy { right: 0; bottom: 0; width: 95px; }
+  .stops-bow { right: 2%; bottom: 3%; width: 80px; }
+  .stops-footnote { right: 20px; bottom: 18px; font-size: 6px; }
+  .almanac-scene { min-height: 1160px; padding: 95px 23px 95px; }
+  .almanac-copy { max-width: 390px; }
+  .almanac-copy h2 { font-size: 57px; }
+  .almanac-copy > p:not(.chapter-label) { max-width: 350px; font-size: 18px; }
+  .almanac-illustration { right: -13%; bottom: 20px; width: 245px; opacity: .8; }
+  .snowfall-data { width: 100%; margin: 47px 0 0; }
+  .region-switch { gap: 19px; }
+  .region-tab { font-size: 8px; letter-spacing: .1em; }
+  .chart-labels { font-size: 6px; }
+  .snow-row { grid-template-columns: 103px minmax(45px,1fr) 48px; gap: 7px; padding: 9px 2px; }
+  .snow-name { font-size: 9px; }
+  .snow-value { font-size: 15px; }
+  .chart-readout strong { font-size: 24px; }
+  .data-note { max-width: 95%; font-size: 8px; }
+  .wonderland-scene { min-height: 1150px; padding: 100px 24px 110px; }
+  .wonderland-copy { width: 100%; max-width: 420px; }
+  .wonderland-copy h2 { font-size: 57px; }
+  .wonderland-copy > p:not(.chapter-label) { font-size: 18px; }
+  .snowman-discovery { top: 505px; right: 34%; width: 145px; }
+  .gingerbread-discovery { top: 485px; right: 2%; width: 115px; }
+  .wonderland-gifts { right: 5%; bottom: 120px; width: 135px; }
+  .wonderland-tree { right: 46%; bottom: 130px; width: 85px; }
+  .wonderland-deer { right: -5%; bottom: 18px; width: 155px; }
+  .wonderland-bow { top: 465px; right: 47%; width: 66px; }
+  .discovery-message { right: 8%; bottom: 63px; width: 80%; font-size: 22px; }
+  .arrival-scene { min-height: 1130px; padding: 110px 23px 120px; }
+  .arrival-copy { width: 100%; max-width: 460px; margin: 210px 0 0; }
+  .arrival-copy h2 { font-size: 57px; }
+  .arrival-copy > p:not(.chapter-label) { max-width: 370px; font-size: 18px; }
+  .north-pole-sign { top: 18px; right: 9%; width: 175px; }
+  .arrival-wishes { top: 42px; left: 4%; width: 105px; }
+  .arrival-candle { right: -2%; bottom: 100px; width: 120px; }
+  .wish-entry { flex-direction: column; align-items: flex-start; }
+  .wish-entry input { width: 100%; font-size: 18px; }
+  .wish-entry button { padding: 13px 0 13px; }
+  .back-to-top { bottom: 25px; left: 23px; font-size: 8px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  .snow-canvas { display: none; }
+}
+.train-marker.is-at-stop .wheel { animation-duration: 3.8s; }
+.train-marker.is-at-stop .train-smoke { opacity: .45; animation-duration: 3.2s; }
+/* CHRISTMAS STRING LIGHTS */
+
+.hero-lights {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 230px;
+    z-index: 3;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.hero-lights object {
+    display: block;
+    width: 100%;
+    height: 230px;
+    border: none;
+}
+/* Make room for the lights */
+
+.hero {
+    padding-top: 190px;
+}
+
+@media (max-width: 700px) {
+    .hero {
+        padding-top: 142px;
+    }
+}
+
+/* LAYERED COLORADO VILLAGE — homepage illustration */
+.hero {
+  min-height: 900px;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  padding-top: 190px;
+  background:
+    radial-gradient(ellipse at 78% 76%, rgba(226,235,238,.34), transparent 42%),
+    linear-gradient(180deg, #fff 0%, #fff 66%, #fbfaf7 100%);
+}
+.hero-copy { width: min(660px, 52%); z-index: 12; }
+.hero-village {
+  position: absolute;
+  z-index: 2;
+  right: -3.5%;
+  bottom: 0;
+  width: min(78vw, 1180px);
+  height: 66%;
+  pointer-events: none;
+}
+.village-mountains {
+  position: absolute;
+  inset: 0 0 18%;
+  width: 100%;
+  height: 76%;
+  opacity: .92;
+}
+.village-forest {
+  position: absolute;
+  z-index: 1;
+  right: 0;
+  bottom: 20%;
+  width: 100%;
+  height: 40%;
+  opacity: .24;
+  background: repeating-linear-gradient(102deg, transparent 0 22px, rgba(63,87,70,.15) 23px 25px, transparent 26px 43px);
+  clip-path: polygon(0 88%, 5% 48%, 8% 83%, 13% 28%, 17% 80%, 22% 42%, 26% 87%, 31% 18%, 35% 84%, 40% 38%, 44% 90%, 50% 25%, 55% 83%, 61% 35%, 66% 90%, 71% 20%, 76% 84%, 81% 35%, 86% 90%, 91% 22%, 96% 84%, 100% 42%, 100% 100%, 0 100%);
+}
+.village-buildings {
+  position: absolute;
+  z-index: 3;
+  right: 0;
+  bottom: 8%;
+  width: 100%;
+  max-width: none;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 12px 9px rgba(80, 65, 48, .08));
+}
+.village-foreground {
+  position: absolute;
+  z-index: 4;
+  right: 0;
+  bottom: -1px;
+  width: 100%;
+  height: 34%;
+  overflow: visible;
+}
+.hero-snowdrift { display: none; }
+.hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-top: 26px; }
+.hero-actions .hero-note { margin: 0; }
+.hero .boarding-ticket { position: relative; z-index: 14; }
+.hero-deer, .hero-bow { display: none !important; }
+
+@media (max-width: 900px) {
+  .hero { min-height: 850px; }
+  .hero-copy { width: 60%; }
+  .hero-village { width: 88vw; right: -10%; height: 57%; }
+}
+@media (max-width: 680px) {
+  .hero { min-height: 900px; padding: 142px 24px 100px; }
+  .hero-copy { width: 100%; }
+  .hero-village { right: -23%; bottom: 0; width: 132%; height: 46%; opacity: .96; }
+  .village-buildings { bottom: 9%; width: 100%; }
+  .village-foreground { height: 30%; }
+  .hero-actions { gap: 10px; }
+  .hero-actions .hero-note { font-size: 6px; }
+  .hero-snowdrift { height: 110px; }
+}
+
+/* HOMEPAGE VIDEO — use the supplied animated winter landscape as the sole hero artwork */
+.hero {
+  min-height: 0;
+  padding: 78px clamp(25px, 9vw, 135px) 0;
+  overflow: hidden;
+  background: #fff;
+}
+.hero-copy {
+  width: min(760px, 78%);
+  padding-top: 12px;
+}
+.hero-video-wrap {
+  position: relative;
+  z-index: 3;
+  width: calc(100% + 18vw);
+  margin: 54px -9vw 0;
+  overflow: hidden;
+  background: #101d35;
+  line-height: 0;
+}
+.hero-video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  background: #101d35;
+}
+.hero-snowdrift { display: none; }
+.hero-deer, .hero-bow, .hero-village { display: none !important; }
+@media (max-width: 900px) {
+  .hero { padding-top: 62px; }
+  .hero-copy { width: 86%; }
+  .hero-video-wrap { width: calc(100% + 12vw); margin: 42px -6vw 0; }
+}
+@media (max-width: 680px) {
+  .hero { min-height: 0; padding: 48px 22px 0; }
+  .hero-copy { width: 100%; padding-top: 0; }
+  .hero-hoho { width: 90px; height: 62px; }
+  .hero h1 { font-size: clamp(49px, 12.5vw, 70px); }
+  .hero-intro { max-width: 340px; }
+  .hero-video-wrap { width: calc(100% + 44px); margin: 34px -22px 0; }
+  .hero-video { aspect-ratio: 16 / 9; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-video { animation: none; }
+}
+
+
+.train-marker {
+    width: clamp(220px, 26vw, 360px);
+    z-index: 6;
+}
+
+.train-marker img {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+    filter: drop-shadow(0 7px 5px rgba(74, 54, 39, .15));
+}
+
+/* DURANGO DEPARTURE STATION */
+
+.forest-scene {
+    position: relative;
+    min-height: 940px;
+    overflow: hidden;
+    padding-bottom: 430px;
+}
+
+.forest-mountains {
+    z-index: 0;
+}
+
+.departure-station {
+    position: absolute;
+    z-index: 3;
+
+    width: min(92%, 1100px);
+    height: auto;
+
+    left: 50%;
+    bottom: 0;
+    transform: translateX(-50%);
+
+    display: block;
+    pointer-events: none;
+}
+
+/* Keep the moving train in front of the station */
+.rail-system {
+    z-index: 5;
+}
+
+.train-marker {
+    z-index: 6;
+}
+
+/* OBSERVABLE PLOT — WINTER SNOWFALL */
+.bollinger-data {
+  width: min(760px, 68%);
+}
+
+.bollinger-heading {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 18px;
+  color: #A52432;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .13em;
+}
+
+.bollinger-period {
+  color: #97897B;
+}
+
+.bollinger-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 22px;
+  margin-bottom: 12px;
+  color: #897C6F;
+  font-size: 9px;
+}
+
+.bollinger-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.bollinger-legend i {
+  display: inline-block;
+  width: 17px;
+  height: 3px;
+}
+
+.legend-band {
+  background: #AFC4CF;
+  opacity: .8;
+}
+
+.legend-line {
+  background: #A52432;
+}
+
+.legend-dot {
+  width: 7px !important;
+  height: 7px !important;
+  border-radius: 50%;
+  background: #334B35;
+}
+
+#snowfallBollinger {
+  width: 100%;
+  min-height: 340px;
+}
+
+#snowfallBollinger svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+#snowfallBollinger .chart-loading {
+  padding: 40px 0;
+  color: #897C6F;
+  font-family: var(--serif);
+}
+
+#snowfallBollinger .domain,
+#snowfallBollinger .tick line {
+  stroke: #D8CBBB;
+}
+
+#snowfallBollinger .grid line {
+  stroke: rgba(150,116,92,.15);
+}
+
+@media (max-width: 680px) {
+  .bollinger-data {
+    width: 100%;
+  }
+
+  #snowfallBollinger {
+    min-height: 280px;
+  }
+
+  .bollinger-legend {
+    gap: 9px 13px;
+    font-size: 8px;
+  }
+}
+
+
+/* CHAPTER 04 — OBSERVABLE PLOT BOLLINGER CHART */
+.bollinger-data { width: min(760px, 68%); }
+
+.bollinger-heading {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 18px;
+  color: var(--red);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .13em;
+}
+
+.bollinger-period { color: #97897B; }
+
+.bollinger-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  margin-bottom: 12px;
+  color: #897C6F;
+  font-size: 9px;
+}
+
+.bollinger-legend span { display: inline-flex; align-items: center; gap: 7px; }
+.bollinger-legend i { display: inline-block; width: 17px; height: 3px; }
+.legend-band { background: #AFC4CF; }
+.legend-line { background: #A52432; }
+.legend-dot {
+  width: 7px !important;
+  height: 7px !important;
+  border-radius: 50%;
+  background: #334B35;
+}
+
+#snowfallBollinger { width: 100%; min-height: 285px; }
+#snowfallBollinger svg { display: block; width: 100%; height: auto; overflow: visible; }
+#snowfallBollinger .chart-loading {
+  padding: 40px 0;
+  color: #897C6F;
+  font-family: var(--serif);
+  font-size: 16px;
+}
+#snowfallBollinger .domain,
+#snowfallBollinger .tick line { stroke: #D8CBBB; }
+#snowfallBollinger .grid line { stroke: rgba(150,116,92,.15); }
+#snowfallBollinger text { font-family: var(--sans); }
+
+@media (max-width: 900px) {
+  .bollinger-data { width: 100%; }
+}
+@media (max-width: 680px) {
+  .bollinger-data { width: 100%; margin: 40px 0 0; }
+  #snowfallBollinger { min-height: 270px; }
+  .bollinger-legend { gap: 9px 13px; font-size: 8px; }
+  .bollinger-heading { font-size: 8px; }
+}
+
+/* BOLLINGER CHART — FOLLOW THE RAILS */
+.snowfall-rail-panel {
+  width: min(620px, 54%);
+  margin: 0 0 105px clamp(22px, 7.7vw, 115px);
+  text-align: left;
+  position: relative;
+  z-index: 5;
+}
+
+.snowfall-rail-panel .route-map-intro {
+  max-width: 100%;
+  margin: 0 0 24px;
+  text-align: left;
+}
+
+.snowfall-rail-panel .route-map-intro h3 {
+  font-size: clamp(34px, 4.2vw, 51px);
+}
+
+.snowfall-rail-panel .bollinger-data {
+  width: 100%;
+  max-width: 620px;
+  margin: 0;
+  padding: 0;
+}
+
+.snowfall-rail-panel #snowfallBollinger {
+  min-height: 265px;
+}
+
+.snowfall-rail-panel #snowfallBollinger svg {
+  max-width: 100%;
+}
+
+.snowfall-rail-panel .bollinger-heading {
+  font-size: 8px;
+}
+
+.snowfall-rail-panel .bollinger-legend {
+  gap: 9px 14px;
+  font-size: 8px;
+}
+
+.snowfall-rail-panel .chart-readout {
+  margin-top: 8px;
+}
+
+.snowfall-rail-panel .data-note {
+  max-width: 560px;
+  font-size: 8px;
+}
+
+@media (max-width: 680px) {
+  .snowfall-rail-panel {
+    width: calc(100% - 44px);
+    margin: 0 22px 65px;
+  }
+
+  .snowfall-rail-panel .route-map-intro {
+    margin-bottom: 18px;
+  }
+
+  .snowfall-rail-panel #snowfallBollinger {
+    min-height: 235px;
+  }
+}
+/* ANIMATED CHRISTMAS GARLAND */
+.hero-garland {
+  position: absolute;
+  top: 65;
+  left: 0;
+  width: 100%;
+  height: calc(100vw / 7.5);
+  max-height: 200px;
+  z-index: 2;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.hero-garland object {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+@media (max-width: 700px) {
+  .hero-garland {
+    height: calc(100vw / 7.5);
+  }
+}
+
+/* VIDEO SNOWFALL OVER THE CHRISTMAS STATION */
+
+/* Match the snow video to the exact footprint of the station illustration. */
+.station-snow {
+  position: absolute;
+  z-index: 4; /* above the station image, below the moving train */
+  left: 50%;
+  bottom: 0;
+  width: min(92%, 1100px);
+  aspect-ratio: 900.33 / 341.07;
+  transform: translateX(-50%);
+  overflow: hidden;
+  pointer-events: none;
+  /* Do not use isolation: screen blending needs to remove the video's black. */
+}
+
+.station-snow-video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  mix-blend-mode: screen;
+  opacity: .82;
+  pointer-events: none;
+}
+
+@media (max-width: 700px) {
+  .station-snow {
+    width: min(96%, 1100px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .station-snow-video {
+    display: none;
+  }
+}
+
+/* NEW RAWGRAPHS SNOWFALL VISUALIZATION */
+
+.snowfall-figure {
+  width: 100%;
+  margin: 12px 0 18px;
+}
+
+.snowfall-chart-image {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.snowfall-rail-panel .snowfall-figure {
+  width: 100%;
+}
+
+@media (max-width: 680px) {
+  .snowfall-figure {
+    margin: 10px 0 15px;
+  }
+}
+
+/* ANIMATED WINTER LANDSCAPE — DURANGO STOP */
+
+#durango {
+  position: relative;
+}
+
+.durango-winter-illustration {
+  position: absolute;
+  left: 5%;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 22%;
+  max-width: 240px;
+  aspect-ratio: 1000 / 920;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.durango-winter-illustration object {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* Keep the Durango story above the illustration */
+#durango .stop-copy {
+  position: relative;
+  z-index: 3;
+}
+
+@media (max-width: 680px) {
+  .durango-winter-illustration {
+    left: 2%;
+    top: 50%;
+    width: 25%;
+    max-width: 115px;
+  }
+
+  #durango .stop-left .stop-copy {
+    width: 68%;
+    margin-left: 29%;
+  }
+}
+
+/* ANIMATED MOUNTAIN LANDSCAPE — ANIMAS RIVER STOP */
+
+#animas {
+  position: relative;
+}
+
+.animas-eagle-illustration {
+  position: absolute;
+  top: 50%;
+  right: 12%;
+  transform: translateY(-50%);
+  width: min(28%, 320px);
+  aspect-ratio: 16 / 9;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.animas-eagle-illustration object {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+#animas .stop-copy {
+  position: relative;
+  z-index: 3;
+}
+
+/* Mobile */
+@media (max-width: 680px) {
+  .animas-eagle-illustration {
+    top: auto;
+    right: 5%;
+    bottom: 18px;
+    width: 38%;
+    max-width: 150px;
+    transform: none;
+  }
+}
+
+/* WINTER STORY TITLE — HOMEPAGE */
+
+.hero-video-wrap {
+  position: relative;
+}
+
+.winter-title-overlay {
+  position: absolute;
+  top: 15%;
+  left: 50%;
+  z-index: 5;
+  width: 90%;
+  transform: translateX(-50%);
+  text-align: center;
+  pointer-events: none;
+}
+.winter-title-overlay h2 {
+  margin: 0;
+  color: #F5DCA8;
+  font-family: "deseo-medium", sans-serif !important;
+  font-size: clamp(65px, 8vw, 112px);
+  font-weight: 400 !important;
+  font-style: normal;
+  line-height: 1.12;
+  letter-spacing: 0;
+  text-shadow: 0 3px 20px rgba(0, 0, 0, .25);
+}
+.winter-title-overlay p {
+  margin: 22px 0 0;
+  color: #E8EAF0;
+  font-family: "DM Sans", sans-serif;
+  font-size: 12px;
+  letter-spacing: .12em;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, .5);
+}
+
+@media (max-width: 680px) {
+  .winter-title-overlay {
+    top: 13%;
+    width: 94%;
+  }
+
+  .winter-title-overlay h2 {
+    font-size: clamp(43px, 11vw, 62px);
+  }
+
+  .winter-title-overlay p {
+    max-width: 290px;
+    margin: 13px auto 0;
+    font-size: 10px;
+    line-height: 1.5;
+  }
+}
+
+
+/* FOREST ATMOSPHERE AROUND THE DEPARTURE STATION */
+.forest-scene {
+  isolation: isolate;
+  background: linear-gradient(180deg, #e7edf0 0%, #f2f2ed 48%, #f8f5ef 100%);
+}
+.station-forest {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.station-forest svg {
+  position: absolute;
+  inset: auto 0 0;
+  display: block;
+  width: 100%;
+  height: min(88%, 760px);
+}
+.station-forest-back {
+  opacity: .92;
+  animation: distant-forest-drift 24s ease-in-out infinite alternate;
+}
+.station-forest-front { opacity: .82; }
+.station-fog {
+  position: absolute;
+  z-index: 2;
+  right: -12%;
+  bottom: 0;
+  left: -12%;
+  height: 58%;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 18% 68%, rgba(255,255,255,.78) 0 7%, transparent 31%),
+    radial-gradient(ellipse at 48% 78%, rgba(255,255,255,.82) 0 9%, transparent 35%),
+    radial-gradient(ellipse at 82% 62%, rgba(255,255,255,.72) 0 8%, transparent 32%),
+    linear-gradient(0deg, rgba(248,248,245,.92), rgba(248,248,245,0) 78%);
+  filter: blur(13px);
+  animation: station-mist-drift 18s ease-in-out infinite alternate;
+}
+.departure-station { z-index: 3; }
+.station-snow { z-index: 4; }
+@keyframes station-mist-drift {
+  from { transform: translate3d(-2.5%, 0, 0); opacity: .72; }
+  to { transform: translate3d(2.5%, -8px, 0); opacity: 1; }
+}
+@keyframes distant-forest-drift {
+  from { transform: translate3d(-.5%, 0, 0); }
+  to { transform: translate3d(.5%, -5px, 0); }
+}
+@media (max-width: 700px) {
+  .station-forest svg { width: 145%; max-width: none; left: -22%; }
+  .station-fog { height: 48%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .station-forest-back, .station-fog { animation: none; }
+}
+
+/* =================================
+   MISTY COLORADO EVERGREEN FOREST
+================================= */
+
+.forest-scene {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: linear-gradient(
+    180deg,
+    #AEBBBC 0%,
+    #C5CECD 36%,
+    #DDE2DE 72%,
+    #F2F1EB 100%
+  );
+}
+
+/* Forest layers behind the station */
+
+.station-forest {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.forest-tree {
+  position: absolute;
+  bottom: -5%;
+  width: auto;
+  max-width: none;
+  height: 70%;
+  object-fit: contain;
+  transform-origin: bottom center;
+  pointer-events: none;
+}
+
+/* Distant trees: faded and softened */
+
+.tree-1 {
+  left: -9%;
+  height: 59%;
+  opacity: .18;
+  filter: grayscale(.3) blur(2px);
+}
+
+.tree-2 {
+  left: 7%;
+  height: 76%;
+  opacity: .26;
+  filter: grayscale(.25) blur(1px);
+}
+
+.tree-3 {
+  left: 27%;
+  height: 63%;
+  opacity: .17;
+  transform: scaleX(-1);
+  filter: grayscale(.3) blur(2px);
+}
+
+.tree-4 {
+  left: 43%;
+  height: 72%;
+  opacity: .23;
+  filter: grayscale(.25) blur(1px);
+}
+
+.tree-5 {
+  left: 65%;
+  height: 64%;
+  opacity: .18;
+  transform: scaleX(-1);
+  filter: grayscale(.3) blur(2px);
+}
+
+.tree-6 {
+  left: 80%;
+  height: 78%;
+  opacity: .28;
+  filter: grayscale(.25) blur(1px);
+}
+
+.tree-7 {
+  right: -10%;
+  height: 61%;
+  opacity: .20;
+  transform: scaleX(-1);
+  filter: grayscale(.3) blur(2px);
+}
+
+/* Soft drifting fog */
+
+.station-fog {
+  position: absolute;
+  inset: 25% -15% 0;
+  z-index: 2;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.fog-bank {
+  position: absolute;
+  display: block;
+  width: 145%;
+  height: 150px;
+  left: -20%;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse,
+    rgba(246, 248, 246, .72) 0%,
+    rgba(246, 248, 246, .38) 42%,
+    transparent 75%
+  );
+  filter: blur(27px);
+  animation: forestFogDrift 23s ease-in-out infinite alternate;
+}
+
+.fog-bank-one {
+  bottom: 35%;
+  opacity: .8;
+}
+
+.fog-bank-two {
+  bottom: 14%;
+  left: -5%;
+  height: 190px;
+  opacity: .65;
+  animation-duration: 30s;
+  animation-direction: alternate-reverse;
+}
+
+.fog-bank-three {
+  bottom: 4%;
+  left: -25%;
+  height: 130px;
+  opacity: .8;
+  animation-duration: 26s;
+}
+
+/* Station stays in front of the forest and fog */
+
+.departure-station {
+  z-index: 3;
+  position: absolute;
+}
+
+.station-snow {
+  z-index: 4;
+}
+
+/* Keep the moving railway and train in front */
+
+.rail-system {
+  z-index: 5;
+}
+
+.train-marker {
+  z-index: 6;
+}
+
+@keyframes forestFogDrift {
+  0% {
+    transform: translateX(-4%) translateY(3px);
+  }
+  50% {
+    transform: translateX(2%) translateY(-9px);
+  }
+  100% {
+    transform: translateX(7%) translateY(2px);
+  }
+}
+
+/* Responsive forest */
+
+@media (max-width: 680px) {
+  .forest-tree {
+    height: 58%;
+  }
+
+  .tree-1 { height: 52%; }
+  .tree-2 { height: 66%; }
+  .tree-3 { height: 54%; }
+  .tree-4 { height: 63%; }
+  .tree-5 { height: 55%; }
+  .tree-6 { height: 67%; }
+  .tree-7 { height: 53%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fog-bank {
+    animation: none;
+  }
+}
+
+/* =========================================
+   COLORADO WINTER — SOFT FOG TRANSITIONS
+========================================= */
+
+#forest {
+  position: relative;
+  isolation: isolate;
+}
+
+/* TOP: fog gently enters the forest scene */
+
+#forest::before {
+  content: "";
+  position: absolute;
+  z-index: 7;
+  top: 0;
+  left: -10%;
+  right: -10%;
+  height: 180px;
+  pointer-events: none;
+
+  background:
+    radial-gradient(
+      ellipse at 20% 0%,
+      rgba(255,255,255,.32),
+      transparent 65%
+    ),
+    radial-gradient(
+      ellipse at 75% 5%,
+      rgba(255,255,255,.38),
+      transparent 65%
+    ),
+    linear-gradient(
+      to bottom,
+      rgba(255,255,255,.22),
+      transparent
+    );
+
+  filter: blur(24px);
+}
+
+/* BOTTOM: fog dissolves into the next section */
+
+#forest::after {
+  content: "";
+  position: absolute;
+  z-index: 7;
+  left: -12%;
+  right: -12%;
+  bottom: -2px;
+  height: 260px;
+  pointer-events: none;
+
+  background:
+    radial-gradient(
+      ellipse at 15% 45%,
+      rgba(255,255,255,.38),
+      transparent 58%
+    ),
+    radial-gradient(
+      ellipse at 50% 65%,
+      rgba(255,255,255,.46),
+      transparent 60%
+    ),
+    radial-gradient(
+      ellipse at 85% 42%,
+      rgba(255,255,255,.34),
+      transparent 58%
+    ),
+    linear-gradient(
+      to bottom,
+      transparent 0%,
+      rgba(248,249,247,.20) 35%,
+      rgba(255,255,255,.72) 100%
+    );
+
+  filter: blur(22px);
+  animation: forestToChapterFog 25s ease-in-out infinite alternate;
+}
+
+/* NEXT SECTION: continue the mist into the snowy landscape */
+
+#stops {
+  position: relative;
+  isolation: isolate;
+}
+
+#stops::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: -12%;
+  right: -12%;
+  height: 190px;
+  pointer-events: none;
+
+  background:
+    radial-gradient(
+      ellipse at 25% 0%,
+      rgba(235,241,241,.35),
+      transparent 65%
+    ),
+    radial-gradient(
+      ellipse at 75% 10%,
+      rgba(245,247,245,.42),
+      transparent 65%
+    );
+
+  filter: blur(30px);
+  animation: nextChapterFog 28s ease-in-out infinite alternate;
+}
+
+/* Slow, natural fog movement */
+
+@keyframes forestToChapterFog {
+  0% {
+    transform: translate3d(-2%, 0, 0);
+    opacity: .55;
+  }
+
+  50% {
+    transform: translate3d(1%, -8px, 0);
+    opacity: .75;
+  }
+
+  100% {
+    transform: translate3d(3%, 0, 0);
+    opacity: .60;
+  }
+}
+
+@keyframes nextChapterFog {
+  from {
+    transform: translateX(2%);
+    opacity: .35;
+  }
+
+  to {
+    transform: translateX(-2%);
+    opacity: .55;
+  }
+}
+
+/* Mobile adjustments */
+
+@media (max-width: 680px) {
+  #forest::before {
+    height: 130px;
+  }
+
+  #forest::after {
+    height: 190px;
+  }
+
+  #stops::before {
+    height: 130px;
+  }
+}
+
+/* Reduced motion accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  #forest::after,
+  #stops::before {
+    animation: none;
+  }
+}
+/* ANIMATED CHRISTMAS TREE — CASCADE CANYON */
+
+#cascade {
+  position: relative;
+}
+
+.cascade-tree-illustration {
+  position: absolute;
+  left: 4%;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 23%;
+  max-width: 240px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.cascade-tree-illustration img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Keep Cascade Canyon text in front */
+#cascade .stop-copy {
+  position: relative;
+  z-index: 3;
+}
+
+@media (max-width: 680px) {
+  .cascade-tree-illustration {
+    left: 2%;
+    width: 25%;
+    max-width: 115px;
+  }
+
+  #cascade .stop-copy {
+    width: 68%;
+    margin-left: 29%;
+  }
+}
+
+/* ROCKWOOD — LAYERED WINTER TREE */
+#rockwood {
+  position: relative;
+}
+
+.rockwood-tree-illustration {
+  position: absolute;
+  left: 5%;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 20%;
+  max-width: 210px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.rockwood-tree-illustration img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+#rockwood .stop-copy,
+#northPoleStop .stop-copy {
+  position: relative;
+  z-index: 3;
+}
+
+/* NORTH POLE — SANTA'S WORKSHOP */
+.north-pole-workshop-illustration {
+  position: absolute;
+  top: 50%;
+  right: 4%;
+  transform: translateY(-50%);
+  width: min(28%, 285px);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.north-pole-workshop-illustration svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.north-pole-workshop-illustration img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* MOBILE STOP ILLUSTRATIONS */
+@media (max-width: 680px) {
+  .rockwood-tree-illustration {
+    left: 2%;
+    top: auto;
+    bottom: 18px;
+    transform: none;
+    width: 25%;
+    max-width: 115px;
+  }
+
+  #rockwood .stop-left .stop-copy {
+    width: 68%;
+    margin: 32px 0 150px 29%;
+    padding-top: 18px;
+  }
+
+  .north-pole-workshop-illustration {
+    top: auto;
+    right: 2%;
+    bottom: 12px;
+    transform: none;
+    width: 38%;
+    max-width: 150px;
+  }
+
+  #northPoleStop .stop-right .stop-copy {
+    width: 68%;
+    margin: 32px 0 160px 4%;
+    padding-top: 18px;
+  }
+}
+
+
+/* 06 — NORTH POLE ARRIVAL: MIDNIGHT STORYBOOK REDESIGN */
+.arrival-scene {
+  isolation: isolate;
+  min-height: 1000px;
+  padding: 180px clamp(24px, 9vw, 130px) 190px;
+  overflow: hidden;
+  color: #F7F0E5;
+  background: #281719;
+}
+.arrival-scene::before {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(90deg, rgba(25, 15, 19, .82) 0%, rgba(32, 17, 21, .65) 46%, rgba(28, 16, 20, .22) 100%),
+              linear-gradient(0deg, rgba(20, 15, 18, .45), transparent 48%, rgba(20, 15, 18, .18));
+  content: "";
+}
+.arrival-background-video {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  display: block;
+  visibility: visible;
+  opacity: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  pointer-events: none;
+}
+
+.arrival-scene::after {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle, rgba(255, 247, 225, .88) 0 1px, transparent 1.8px),
+    radial-gradient(circle, rgba(255, 247, 225, .55) 0 .8px, transparent 1.5px),
+    radial-gradient(circle, rgba(255, 247, 225, .44) 0 .7px, transparent 1.4px);
+  background-size: 137px 119px, 91px 103px, 181px 167px;
+  background-position: 7px 18px, 43px 58px, 90px 22px;
+  opacity: .53;
+  content: "";
+}
+.arrival-copy {
+  position: relative;
+  z-index: 3;
+  width: min(690px, 66%);
+  margin: 0 0 0 8%;
+}
+.arrival-kicker {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin: 0 0 22px;
+  color: #E4C99A;
+  font-family: "Manrope", Arial, sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .25em;
+  text-transform: uppercase;
+}
+.arrival-kicker span { color: #C98C69; font-size: 13px; }
+.arrival-scene h2 {
+  max-width: 730px;
+  color: #F8F2E8;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(56px, 7.2vw, 96px);
+  font-weight: 500;
+  letter-spacing: -.045em;
+  line-height: .99;
+}
+.arrival-scene h2 em {
+  color: #D88B8D;
+  font-style: italic;
+  font-weight: 500;
+}
+.arrival-description {
+  max-width: 530px;
+  margin: 28px 0 0;
+  color: #D6D8CE;
+  font-family: "Manrope", Arial, sans-serif;
+  font-size: clamp(15px, 1.35vw, 18px);
+  font-weight: 400;
+  line-height: 1.85;
+}
+.wish-form {
+  max-width: 590px;
+  margin-top: 38px;
+  padding: 22px 24px 18px;
+  border: 1px solid rgba(221, 194, 144, .37);
+  border-radius: 8px;
+  background: rgba(10, 27, 24, .37);
+  box-shadow: 0 18px 48px rgba(5, 17, 14, .14);
+  backdrop-filter: blur(8px);
+}
+.wish-form label {
+  display: block;
+  margin-bottom: 10px;
+  color: #E5C99A;
+  font-family: "Manrope", Arial, sans-serif;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+}
+.wish-entry {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  border-bottom: 1px solid rgba(236, 222, 192, .45);
+}
+.wish-entry input {
+  min-width: 0;
+  flex: 1;
+  padding: 12px 2px 14px;
+  border: 0;
+  outline: 0;
+  color: #FFF9EF;
+  background: transparent;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 19px;
+}
+.wish-entry input::placeholder { color: rgba(232, 222, 203, .63); }
+.wish-entry input:focus-visible { outline: 2px solid #D9B982; outline-offset: 4px; }
+.wish-entry button {
+  flex: 0 0 auto;
+  padding: 12px 17px;
+  border: 1px solid rgba(255, 226, 201, .3);
+  border-radius: 999px;
+  color: #FFF7EC;
+  background: #A52B3A;
+  cursor: pointer;
+  font-family: "Manrope", Arial, sans-serif;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  transition: transform .2s ease, background .2s ease, box-shadow .2s ease;
+}
+.wish-entry button:hover {
+  transform: translateY(-2px);
+  background: #BD3B49;
+  box-shadow: 0 7px 18px rgba(7, 17, 14, .2);
+}
+.wish-result {
+  max-width: 590px;
+  margin-top: 18px;
+  padding: 15px 18px;
+  border: 1px solid rgba(221, 194, 144, .4);
+  border-left: 3px solid #D9B982;
+  border-radius: 5px;
+  color: #F8F0E4;
+  background: rgba(10, 27, 24, .56);
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 19px;
+}
+.arrival-snowbank {
+  position: absolute;
+  z-index: 4;
+  right: -8%;
+  bottom: -88px;
+  left: -8%;
+  height: 180px;
+  border-radius: 50% 50% 0 0 / 27% 27% 0 0;
+  background: linear-gradient(180deg, #F4F1E9 0%, #FFFFFF 75%);
+  box-shadow: 0 -16px 45px rgba(218, 229, 218, .08);
+  pointer-events: none;
+}
+.back-to-top {
+  z-index: 8;
+  color: #E6C99A;
+  font-family: "Manrope", Arial, sans-serif;
+}
+
+@media (max-width: 900px) {
+  .arrival-copy { width: min(690px, 76%); margin-left: 4%; }
+  .arrival-scene h2 { font-size: clamp(54px, 8vw, 78px); }
+}
+@media (max-width: 680px) {
+  .arrival-scene { min-height: 1050px; padding: 235px 23px 155px; }
+  .arrival-copy { width: 100%; max-width: 470px; margin: 0; }
+  .arrival-kicker { gap: 8px; font-size: 8px; letter-spacing: .19em; }
+  .arrival-scene h2 { font-size: clamp(48px, 12vw, 63px); line-height: 1.02; }
+  .arrival-description { max-width: 390px; margin-top: 20px; font-size: 15px; line-height: 1.72; }
+  .wish-form { margin-top: 28px; padding: 17px 17px 14px; }
+  .wish-entry { flex-direction: column; align-items: stretch; gap: 8px; }
+  .wish-entry input { width: 100%; font-size: 18px; }
+  .wish-entry button { align-self: flex-start; margin: 4px 0 13px; }
+  .arrival-snowbank { height: 130px; bottom: -72px; }
+  .back-to-top { bottom: 24px; left: 23px; font-size: 8px; }
+}
+/* The North Pole video remains visible and plays because the experience intentionally uses motion. */
+
+/* NORTH POLE — MATCH HOMEPAGE HANDWRITTEN TYPOGRAPHY */
+
+.arrival-scene h2 {
+  font-family: "Caveat", cursive !important;
+  font-size: clamp(70px, 7.2vw, 108px);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 0.9;
+}
+
+.arrival-scene h2 em {
+  font-family: "Caveat", cursive !important;
+  font-style: normal;
+  font-weight: 600;
+  color: #E6C56A;
+}
+
+.arrival-description {
+  font-family: "DM Sans", sans-serif !important;
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+.wish-entry input {
+  font-family: "Caveat", cursive !important;
+  font-size: 27px;
+}
+
+@media (max-width: 680px) {
+  .arrival-scene h2 {
+    font-size: clamp(55px, 13vw, 76px);
+    line-height: 0.95;
+  }
+}
+
+/* NORTH POLE — FROSTED GLASS WISH PANEL */
+
+.arrival-scene .wish-form {
+  position: relative;
+  background: rgba(225, 230, 220, 0.16) !important;
+
+  backdrop-filter: blur(22px) saturate(125%);
+  -webkit-backdrop-filter: blur(22px) saturate(125%);
+
+  border: 1px solid rgba(255, 255, 255, 0.35) !important;
+  border-radius: 28px !important;
+
+  box-shadow:
+    0 12px 35px rgba(0, 0, 0, 0.16),
+    inset 0 1px 1px rgba(255, 255, 255, 0.22) !important;
+
+  padding: 30px 32px !important;
+}
+
+/* Heading */
+.arrival-scene .wish-form label {
+  color: #FFF4DC !important;
+  font-family: "Caveat", cursive !important;
+  font-size: 32px !important;
+  text-transform: none !important;
+}
+
+/* Input */
+.arrival-scene .wish-entry input {
+  color: #FFFFFF !important;
+  background: transparent !important;
+  border: none !important;
+  font-family: "Cormorant Garamond", Georgia, serif !important;
+}
+
+.arrival-scene .wish-entry input::placeholder {
+  color: rgba(255, 255, 255, 0.72) !important;
+}
+
+/* Button */
+.arrival-scene .wish-entry button {
+  border-radius: 50px !important;
+}
+
+/* Mobile */
+@media (max-width: 680px) {
+  .arrival-scene .wish-form {
+    padding: 24px 22px !important;
+    border-radius: 22px !important;
+  }
+}
+
+/* WISH PANEL — REFINED TYPOGRAPHY */
+
+/* A wish for the winter ahead */
+.arrival-scene .wish-form label {
+  margin-bottom: 13px !important;
+
+  color: #FFF3DF !important;
+  font-family: "Cormorant Garamond", Georgia, serif !important;
+  font-size: 23px !important;
+  font-weight: 600 !important;
+  font-style: normal;
+  letter-spacing: .035em !important;
+  line-height: 1.3;
+  text-transform: none !important;
+}
+
+/* Small elegant star */
+.arrival-scene .wish-form label::before {
+  font-size: 13px;
+  margin-right: 7px;
+}
+
+/* More kindness, more wonder... */
+.arrival-scene .wish-entry input {
+  color: #FFF8EF !important;
+  font-family: "Cormorant Garamond", Georgia, serif !important;
+  font-size: 20px !important;
+  font-weight: 500 !important;
+  font-style: italic;
+  letter-spacing: .01em;
+  line-height: 1.4;
+}
+
+.arrival-scene .wish-entry input::placeholder {
+  color: rgba(255, 248, 239, .82) !important;
+  font-family: "Cormorant Garamond", Georgia, serif !important;
+  font-size: 20px !important;
+  font-style: italic;
+  opacity: 1;
+}
+
+/* Keep text vertically aligned with the button */
+.arrival-scene .wish-entry {
+  align-items: center;
+}
+
+/* NORTH POLE — FINAL WISH PANEL TYPOGRAPHY */
+
+/* Smaller, elegant heading */
+.arrival-scene .wish-form label {
+  display: block;
+  margin: 0 0 16px 4px !important;
+
+  color: #FFF1D9 !important;
+  font-family: "DM Sans", sans-serif !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  letter-spacing: .13em !important;
+  line-height: 1.5 !important;
+  text-transform: uppercase !important;
+}
+
+/* Remove the decorative star */
+.arrival-scene .wish-form label::before {
+  content: none !important;
+}
+
+/* Match the paragraph typography */
+.arrival-scene .wish-entry input {
+  color: rgba(255, 248, 237, .95) !important;
+  font-family: "DM Sans", sans-serif !important;
+  font-size: 16px !important;
+  font-weight: 400 !important;
+  letter-spacing: .005em;
+  line-height: 1.6 !important;
+}
+
+.arrival-scene .wish-entry input::placeholder {
+  color: rgba(255, 248, 237, .82) !important;
+  font-family: "DM Sans", sans-serif !important;
+  font-size: 16px !important;
+  font-weight: 400 !important;
+  font-style: normal !important;
+  opacity: 1;
+}
+
+/* Keep the panel visually balanced */
+.arrival-scene .wish-form {
+  padding-top: 26px !important;
+  padding-bottom: 24px !important;
+}
+
+.arrival-scene .wish-entry {
+  align-items: center;
+}
+
+@media (max-width: 680px) {
+  .arrival-scene .wish-form label {
+    font-size: 11px !important;
+  }
+
+  .arrival-scene .wish-entry input,
+  .arrival-scene .wish-entry input::placeholder {
+    font-size: 15px !important;
+  }
+}
+
+/* LIGHT THE LANTERN — DESEO FONT */
+
+.arrival-scene .wish-entry button {
+  font-family: "deseo-medium", sans-serif !important;
+  font-size: 15px !important;
+  font-weight: 200 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+  white-space: nowrap;
+}
+
+.arrival-scene .wish-entry button:hover {
+  font-family: "deseo-medium", sans-serif !important;
+}
+
+/* ADOBE FONT — DESEO MEDIUM */
+
+#beginning .winter-title-overlay h2,
+#arrival #arrivalTitle,
+#arrival #arrivalTitle em {
+  font-family: "deseo-medium", sans-serif !important;
+  font-weight: 400 !important;
+  font-style: normal !important;
+  letter-spacing: 0 !important;
+}
+
+#arrival #arrivalTitle {
+  font-size: clamp(52px, 6.5vw, 88px);
+  line-height: 1.2;
+}
+
+/* FORCE THE END-OF-JOURNEY TEXT TO GOLD */
+#arrival #arrivalTitle em {
+  color: #E6C56A !important;
+}
+
+@media (max-width: 680px) {
+  #beginning .winter-title-overlay h2 {
+    font-size: clamp(43px, 11vw, 64px);
+  }
+
+  #arrival #arrivalTitle {
+    font-size: clamp(40px, 10vw, 58px);
+  }
+}
+/* DESEO — COLORADO WINTER STOPS HEADING */
+
+#stops .stops-heading h2 {
+  font-family: "deseo-medium", sans-serif !important;
+  font-size: clamp(58px, 7vw, 92px);
+  font-weight: 400 !important;
+  font-style: normal !important;
+  line-height: 1.12;
+  letter-spacing: 0 !important;
+  color: #4B3E33;
+}
+
+@media (max-width: 680px) {
+  #stops .stops-heading h2 {
+    font-size: clamp(44px, 10vw, 64px);
+    line-height: 1.15;
+  }
+}
+/* CENTER THE HOMEPAGE SUBTITLE */
+
+.winter-title-overlay {
+  left: 50% !important;
+  right: auto !important;
+  width: 100% !important;
+  text-align: center !important;
+}
+
+.winter-title-overlay p {
+  display: block !important;
+  width: fit-content !important;
+  max-width: 90% !important;
+  margin: 24px auto 0 !important;
+  text-align: center !important;
+}
+
+@media (max-width: 680px) {
+  .winter-title-overlay p {
+    margin: 16px auto 0 !important;
+  }
+}
+/* HOMEPAGE SUBTITLE — STRONGER CONTRAST */
+
+.winter-title-overlay p {
+  display: table !important;
+  width: fit-content !important;
+  max-width: 85% !important;
+  margin: 20px auto 0 !important;
+  padding: 8px 18px 9px !important;
+
+  color: #20364F !important;
+  background: rgba(250, 247, 240, .97) !important;
+
+  border: 1px solid rgba(255, 255, 255, .95);
+  border-radius: 999px;
+
+  font-family: "DM Sans", sans-serif !important;
+  font-size: clamp(11px, .95vw, 14px) !important;
+  font-weight: 700 !important;
+  letter-spacing: .025em !important;
+  line-height: 1.35;
+
+  text-shadow: none !important;
+  box-shadow: 0 5px 20px rgba(16, 36, 58, .2);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+@media (max-width: 680px) {
+  .winter-title-overlay p {
+    margin: 16px auto 0 !important;
+    padding: 9px 15px !important;
+    font-size: 12px !important;
+  }
+}
+/* DESEO — SNOWFALL SECTION HEADING */
+
+#stops .route-map-intro h3,
+#stops .route-map-intro h3 em {
+  font-family: "deseo-medium", sans-serif !important;
+  font-weight: 400 !important;
+  font-style: normal !important;
+  letter-spacing: 0 !important;
+  line-height: 1.15;
+}
+
+/* Keep heading responsive */
+@media (max-width: 680px) {
+  #stops .route-map-intro h3 {
+    font-size: clamp(38px, 10vw, 58px);
+  }
+}
+/* DESEO — ALL FIVE COLORADO WINTER STOPS */
+
+#durangoTitle,
+#animasTitle,
+#rockwoodTitle,
+#cascadeTitle,
+#northPoleStopTitle {
+  font-family: "deseo-medium", sans-serif !important;
+  font-weight: 400 !important;
+  font-style: normal !important;
+  letter-spacing: 0 !important;
+  line-height: 1.2;
+  font-size: clamp(42px, 5.2vw, 64px);
+}
+
+@media (max-width: 680px) {
+  #durangoTitle,
+  #animasTitle,
+  #rockwoodTitle,
+  #cascadeTitle,
+  #northPoleStopTitle {
+    font-size: clamp(38px, 10vw, 50px);
+  }
+}
+/* REMOVE THE DIVIDER UNDER THE SNOWFALL CHART */
+
+.snowfall-rail-panel .chart-readout {
+  border-top: none !important;
+}
+
+/* =====================================================
+   WINTER FOREST CROSSING — ANIMATED STOCK TRAIN SCENE
+   Background: supplied 15-second snowfall video
+   Foreground: supplied Adobe Stock gingerbread train
+===================================================== */
+#forest.winter-train-scene {
+  position: relative;
+  z-index: 7; /* Keeps the page-wide scroll railway behind this self-contained scene. */
+  display: block;
+  isolation: isolate;
+  overflow: hidden;
+  width: 100%;
+  height: min(100svh, 960px);
+  min-height: 740px;
+  padding: 0;
+  background: #0B2440;
+}
+
+#forest.winter-train-scene::before,
+#forest.winter-train-scene::after {
+  content: none !important;
+  display: none !important;
+}
+
+#forest.winter-train-scene .winter-forest-video {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: center 48%;
+  filter: saturate(1.02) brightness(.92);
+}
+
+#forest.winter-train-scene .winter-scene-shade {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 50% 24%, rgba(11, 35, 61, .08), transparent 44%),
+    linear-gradient(180deg, rgba(5, 19, 39, .30) 0%, rgba(5, 19, 39, .04) 34%, transparent 55%, rgba(8, 23, 39, .17) 100%);
+}
+
+/* A quiet foreground track gives the passing train a clear path. */
+#forest.winter-train-scene .winter-train-track {
+  position: absolute;
+  z-index: 2;
+  right: -3%;
+  bottom: 6.8%;
+  left: -3%;
+  height: 34px;
+  pointer-events: none;
+  opacity: .92;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0 13px,
+    #865038 13px 43px,
+    transparent 43px 60px
+  );
+  filter: drop-shadow(0 5px 4px rgba(12, 30, 47, .24));
+}
+
+#forest.winter-train-scene .winter-train-track::before,
+#forest.winter-train-scene .winter-train-track::after {
+  position: absolute;
+  right: 0;
+  left: 0;
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #D8E0E2 0%, #8A989D 58%, #5B6D75 100%);
+  box-shadow: 0 2px 3px rgba(7, 20, 33, .28);
+  content: "";
+}
+
+#forest.winter-train-scene .winter-train-track::before { top: 6px; }
+#forest.winter-train-scene .winter-train-track::after { top: 23px; }
+
+/* The locomotive faces left, so it enters from the right and travels left. */
+#forest.winter-train-scene .winter-stock-train-wrap {
+  position: absolute;
+  z-index: 3;
+  left: 100%;
+  bottom: 6.5%;
+  width: clamp(660px, 75vw, 1160px);
+  max-width: none;
+  pointer-events: none;
+  will-change: transform;
+  animation: winter-stock-train-pass 34s linear infinite;
+  animation-delay: -13s;
+}
+
+#forest.winter-train-scene .winter-stock-train {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: none;
+  filter: drop-shadow(0 12px 13px rgba(9, 24, 40, .24));
+}
+
+@keyframes winter-stock-train-pass {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(calc(-100vw - 100%), 0, 0); }
+}
+
+/* The caption stays exactly the same, now floating over the darker sky. */
+#forest.winter-train-scene .crossing-scene-caption {
+  position: absolute;
+  z-index: 4;
+  top: clamp(72px, 12vh, 130px);
+  left: 50%;
+  width: min(650px, calc(100% - 42px));
+  padding: 19px 30px 22px;
+  transform: translateX(-50%);
+  text-align: center;
+  border: 1px solid rgba(255, 239, 207, .36);
+  border-radius: 22px;
+  color: #FFF8E9;
+  background: rgba(8, 27, 49, .42);
+  box-shadow: 0 18px 50px rgba(4, 16, 31, .20), inset 0 1px 0 rgba(255, 255, 255, .14);
+  -webkit-backdrop-filter: blur(15px) saturate(125%);
+  backdrop-filter: blur(15px) saturate(125%);
+}
+
+#forest.winter-train-scene .crossing-scene-kicker {
+  display: block;
+  margin: 0 0 8px;
+  color: #EBCB91;
+  font-family: "DM Sans", sans-serif;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .20em;
+  line-height: 1.5;
+}
+
+#forest.winter-train-scene .crossing-scene-caption h2 {
+  margin: 0;
+  color: #FFF8E9;
+  font-family: "deseo-medium", "Cormorant Garamond", serif;
+  font-size: clamp(46px, 5.1vw, 68px);
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.08;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, .18);
+}
+
+#forest.winter-train-scene .crossing-scene-caption p {
+  max-width: 430px;
+  margin: 9px auto 0;
+  color: rgba(255, 248, 233, .94);
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 18px;
+  line-height: 1.35;
+}
+
+@media (max-width: 680px) {
+  #forest.winter-train-scene {
+    height: 90svh;
+    min-height: 740px;
+  }
+
+  #forest.winter-train-scene .winter-forest-video {
+    object-position: 49% center;
+  }
+
+  #forest.winter-train-scene .crossing-scene-caption {
+    top: 6.5%;
+    width: calc(100% - 30px);
+    padding: 16px 17px 18px;
+    border-radius: 18px;
+  }
+
+  #forest.winter-train-scene .crossing-scene-caption h2 {
+    font-size: clamp(39px, 10vw, 50px);
+    line-height: 1.1;
+  }
+
+  #forest.winter-train-scene .crossing-scene-caption p {
+    max-width: 300px;
+    margin-top: 7px;
+    font-size: 16px;
+  }
+
+  #forest.winter-train-scene .winter-train-track {
+    bottom: 8.5%;
+    height: 29px;
+  }
+
+  #forest.winter-train-scene .winter-train-track::before { top: 5px; }
+  #forest.winter-train-scene .winter-train-track::after { top: 20px; }
+
+  #forest.winter-train-scene .winter-stock-train-wrap {
+    width: clamp(580px, 125vw, 820px);
+    bottom: 8%;
+    animation-duration: 29s;
+    animation-delay: -9s;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #forest.winter-train-scene .winter-stock-train-wrap {
+    left: 50%;
+    transform: translateX(-50%);
+    animation: none;
+  }
+}
+
+
+/* LITTLE HELPERS ALONG THE RAILWAY — EXTRACTED FROM THE SUPPLIED ADOBE STOCK VECTOR */
+.rail-elf-layer {
+  position: absolute;
+  z-index: 7;
+  inset: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.rail-elf {
+  position: absolute;
+  display: block;
+  width: clamp(58px, 5.4vw, 82px);
+  height: auto;
+  max-width: none;
+  opacity: 0;
+  visibility: hidden;
+  transform-origin: 50% 100%;
+  filter: drop-shadow(0 4px 5px rgba(13, 28, 44, .22));
+  will-change: transform;
+  animation: rail-elf-gently-bob 3.8s ease-in-out infinite;
+}
+
+.rail-elf.is-positioned {
+  opacity: 1;
+  visibility: visible;
+}
+
+.rail-elf--wand { width: clamp(66px, 5.8vw, 88px); animation-delay: -.5s; }
+.rail-elf--gift { width: clamp(60px, 5.2vw, 78px); animation-delay: -1.4s; }
+.rail-elf--scroll { width: clamp(64px, 5.5vw, 84px); animation-delay: -2.2s; }
+.rail-elf--sack { width: clamp(62px, 5.3vw, 80px); animation-delay: -.9s; }
+.rail-elf--candycane { width: clamp(60px, 5.1vw, 78px); animation-delay: -2.7s; }
+.rail-elf--cookie { width: clamp(64px, 5.4vw, 82px); animation-delay: -1.8s; }
+
+@keyframes rail-elf-gently-bob {
+  0%, 100% { transform: translateY(0) rotate(-1deg); }
+  50% { transform: translateY(-5px) rotate(1deg); }
+}
+
+@media (max-width: 680px) {
+  /* Keep the stop copy and existing illustrations uncluttered on narrow screens. */
+  .rail-elf-layer { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rail-elf { animation: none !important; }
+}
+/* MOVE THE ENTIRE JOURNEY CARD TO THE LOWER CENTER */
+
+#forest.winter-train-scene .crossing-scene-caption {
+  top: 58% !important;
+  left: 50% !important;
+  right: auto !important;
+  transform: translate(-50%, -50%) !important;
+}
+
+@media (max-width: 680px) {
+  #forest.winter-train-scene .crossing-scene-caption {
+    top: 55% !important;
+  }
+}
+/* GOLDEN YELLOW — ALL FIVE COLORADO STOPS + FINAL HEADING */
+
+#durangoTitle,
+#animasTitle,
+#rockwoodTitle,
+#cascadeTitle,
+#northPoleStopTitle,
+#arrival #arrivalTitle em {
+  color: #E6C56A !important;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, .5);
+}
+/* BIGGER CHRISTMAS ELVES */
+.rail-elf--tree {
+  width: clamp(150px, 17vw, 220px) !important;
+}
+
+.rail-elf--carolers {
+  width: clamp(235px, 19vw, 290px) !important;
+}
+
+.rail-elf--gifts {
+  width: clamp(150px, 13vw, 185px) !important;
+}
+
+.rail-elf--wrapping {
+  width: clamp(145px, 14vw, 170px) !important;
+}
+
+.rail-elf--sack {
+  width: clamp(150px, 13vw, 185px) !important;
+}
+
+.rail-elf--bell {
+  width: clamp(150px, 13vw, 185px) !important;
+}
+/* SMALLER HOMEPAGE SUBTITLE */
+
+#beginning .winter-title-overlay p {
+  font-size: clamp(9px, 1vw, 10px) !important;
+}
+
+@media (max-width: 680px) {
+  #beginning .winter-title-overlay p {
+    font-size: 11px !important;
+  }
+}
+/* LITTLE ELF — OVERLAPPING THE COLORADO STOPS TITLE */
+
+#stops .stops-heading {
+  position: relative;
+}
+
+#stops .stops-heading-elf {
+  position: absolute;
+  z-index: 10;
+  width: 115px;
+  height: auto;
+  top: 38px;
+  right: 0;
+  transform: rotate(9deg);
+  pointer-events: none;
+  filter: drop-shadow(0 4px 5px rgba(0, 0, 0, 0.12));
+}
+@media (max-width: 680px) {
+  #stops .stops-heading-elf {
+    width: 82px;
+    top: 48px;
+    right: 0;
+  }
+}
+/* REMOVE WHITE GAP ABOVE HOMEPAGE WINTER SCENE */
+
+#beginning.hero {
+  padding-top: 0 !important;
+}
+
+#beginning .hero-video-wrap {
+  margin-top: 0 !important;
+  border-top: none !important;
+}
+/* SANTA'S SLEIGH — FLYING ABOVE THE STORY HEADING */
+
+#stops .stops-heading {
+  position: relative;
+}
+
+#stops .stops-sleigh {
+  position: absolute;
+  display: block;
+  width: min(560px, 90vw);
+  height: auto;
+  max-width: none;
+
+  left: 50%;
+  top: -82px;
+  transform: translateX(-50%);
+
+  z-index: 10;
+  pointer-events: none;
+}
+
+/* Mobile */
+@media (max-width: 680px) {
+  #stops .stops-sleigh {
+    width: min(420px, 88vw);
+    top: -64px;
+  }
+}
+
+/* ==========================================
+   FINAL CHAPTER — A CHRISTMAS GIFT FROM SANTA
+   ========================================== */
+
+#arrival.arrival-gift-scene {
+  position: relative;
+  isolation: isolate;
+  min-height: 850px;
+  padding: 100px clamp(22px, 5vw, 80px);
+  overflow: hidden;
+  background: #F8F5EF;
+  color: #514337;
+}
+
+/* Remove previous video overlays */
+#arrival.arrival-gift-scene::before,
+#arrival.arrival-gift-scene::after {
+  display: none !important;
+  content: none !important;
+}
+
+/* Main layout */
+#arrival .arrival-gift-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(260px, .8fr);
+  align-items: center;
+  gap: clamp(24px, 4vw, 58px);
+  width: min(1180px, 100%);
+  margin: 0 auto;
+}
+
+/* LACE FRAME */
+#arrival .arrival-letter {
+  position: relative;
+  width: 100%;
+  max-width: 760px;
+  aspect-ratio: 736 / 590;
+  margin: 0 auto;
+}
+
+#arrival .arrival-lace-frame {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* BURGUNDY BOW */
+#arrival .arrival-bow {
+  position: absolute;
+  z-index: 4;
+  top: -8%;
+  right: 12%;
+  width: clamp(125px, 17vw, 205px);
+  height: auto;
+  transform: rotate(7deg);
+  pointer-events: none;
+}
+
+/* CONTENT INSIDE THE CREAM FRAME */
+#arrival .arrival-letter-content {
+  position: absolute;
+  top: 23%;
+  left: 17%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 66%;
+  height: 52%;
+  padding: 8px;
+  text-align: center;
+}
+
+#arrival .arrival-gift-kicker {
+  margin: 0 0 9px;
+  color: #A52432;
+  font-family: "DM Sans", sans-serif;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .19em;
+  text-transform: uppercase;
+}
+
+/* KEEP THE DESEO FONT */
+#arrival #arrivalTitle {
+  max-width: 100%;
+  margin: 0;
+  color: #514337;
+  font-family: "deseo-medium", sans-serif !important;
+  font-size: clamp(32px, 3.5vw, 46px);
+  font-weight: 400 !important;
+  font-style: normal !important;
+  line-height: 1.05;
+  letter-spacing: 0 !important;
+}
+
+#arrival #arrivalTitle em {
+  display: block;
+  margin-top: 3px;
+  color: #A52432 !important;
+  font-family: "deseo-medium", sans-serif !important;
+  font-style: normal !important;
+  font-weight: 400 !important;
+}
+
+/* DESCRIPTION */
+#arrival .arrival-description {
+  max-width: 390px;
+  margin: 11px auto 0;
+  color: #76685B;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 15px;
+  line-height: 1.3;
+  text-align: center;
+}
+
+/* WISH FORM — REMOVE OLD GLASS EFFECT */
+#arrival .wish-form {
+  width: 100%;
+  max-width: 440px;
+  margin: 15px 0 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+
+#arrival .wish-form label {
+  display: block;
+  margin: 0 0 5px;
+  color: #A52432 !important;
+  font-family: "DM Sans", sans-serif !important;
+  font-size: 8px !important;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+#arrival .wish-entry {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  border-bottom: 1px solid #CBB9A7;
+}
+
+#arrival .wish-entry input {
+  min-width: 0;
+  flex: 1;
+  padding: 8px 3px;
+  border: 0;
+  color: #514337 !important;
+  background: transparent !important;
+  font-family: "Cormorant Garamond", Georgia, serif !important;
+  font-size: 17px !important;
+}
+
+#arrival .wish-entry input::placeholder {
+  color: #A99A8A !important;
+}
+
+#arrival .wish-entry button {
+  flex: 0 0 auto;
+  padding: 9px 14px;
+  border: 0;
+  border-radius: 50px;
+  color: #FFF8EF !important;
+  background: #A52432 !important;
+  font-family: "deseo-medium", sans-serif !important;
+  font-size: 12px !important;
+  font-weight: 400 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+/* WISH CONFIRMATION */
+#arrival .wish-result {
+  max-width: 100%;
+  margin-top: 9px;
+  padding: 7px 10px;
+  border: 0;
+  border-radius: 5px;
+  color: #71313A;
+  background: rgba(165, 36, 50, .08);
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 14px;
+  text-align: center;
+}
+
+/* RIBBON PHOTO */
+#arrival .arrival-ribbon-photo {
+  width: min(100%, 350px);
+  margin: 0 auto;
+}
+
+#arrival .arrival-ribbon-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 700 / 750;
+  object-fit: cover;
+  border: 9px solid #fff;
+  box-shadow: 0 15px 35px rgba(68, 30, 30, .12);
+}
+
+#arrival .arrival-ribbon-photo figcaption {
+  margin-top: 15px;
+  color: #A52432;
+  font-family: "deseo-medium", sans-serif !important;
+  font-size: 23px;
+  text-align: center;
+}
+
+/* TABLET */
+@media (max-width: 900px) {
+  #arrival .arrival-gift-layout {
+    grid-template-columns: minmax(0, 1.4fr) minmax(210px, .8fr);
+    gap: 20px;
+  }
+
+  #arrival #arrivalTitle {
+    font-size: clamp(29px, 4vw, 39px);
+  }
+
+  #arrival .arrival-description {
+    font-size: 13px;
+  }
+}
+
+/* MOBILE */
+@media (max-width: 680px) {
+  #arrival.arrival-gift-scene {
+    min-height: auto;
+    padding: 75px 14px 65px;
+  }
+
+  #arrival .arrival-gift-layout {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  #arrival .arrival-letter {
+    width: 100%;
+  }
+
+  #arrival .arrival-bow {
+    width: 23%;
+    top: -6%;
+    right: 10%;
+  }
+
+  #arrival .arrival-letter-content {
+    top: 23%;
+    left: 17%;
+    width: 66%;
+    height: 52%;
+    padding: 3px;
+  }
+
+  #arrival .arrival-gift-kicker {
+    margin-bottom: 4px;
+    font-size: 7px;
+    letter-spacing: .12em;
+  }
+
+  #arrival #arrivalTitle {
+    font-size: clamp(22px, 6vw, 34px);
+    line-height: 1.04;
+  }
+
+  #arrival .arrival-description {
+    display: none;
+  }
+
+  #arrival .wish-form {
+    margin-top: 7px;
+  }
+
+  #arrival .wish-form label {
+    margin-bottom: 3px;
+    font-size: 7px !important;
+  }
+
+  #arrival .wish-entry {
+    flex-direction: column;
+    gap: 3px;
+    border: 0;
+  }
+
+  #arrival .wish-entry input {
+    width: 100%;
+    padding: 4px;
+    border-bottom: 1px solid #CBB9A7;
+    font-size: 13px !important;
+    text-align: center;
+  }
+
+  #arrival .wish-entry button {
+    padding: 5px 11px;
+    font-size: 10px !important;
+  }
+
+  #arrival .wish-result {
+    margin-top: 4px;
+    font-size: 10px;
+  }
+
+  #arrival .arrival-ribbon-photo {
+    width: min(70%, 310px);
+  }
+
+  #arrival .arrival-ribbon-photo figcaption {
+    font-size: 20px;
+  }
+}
+
+/* ============================================
+   SANTA'S FINAL NOTE — SNOW WHITE EDITORIAL
+   ============================================ */
+
+#arrival.santa-letter-scene {
+  position: relative;
+  isolation: isolate;
+  min-height: 0 !important;
+  height: auto !important;
+  padding: 65px clamp(18px, 5vw, 75px) 45px !important;
+  overflow: hidden;
+  background: #FFFFFF !important;
+  color: #514337;
+}
+
+/* Remove the previous dark video and overlays */
+#arrival.santa-letter-scene::before,
+#arrival.santa-letter-scene::after {
+  display: none !important;
+  content: none !important;
+}
+
+#arrival.santa-letter-scene .arrival-background-video,
+#arrival.santa-letter-scene .arrival-snowbank {
+  display: none !important;
+}
+
+#arrival .santa-letter-inner {
+  width: min(1180px, 100%);
+  margin: 0 auto;
+  text-align: center;
+}
+
+/* Small chapter label */
+#arrival .santa-letter-eyebrow {
+  margin: 0 0 22px;
+  color: #A52432;
+  font-family: "DM Sans", sans-serif;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .22em;
+}
+
+/* Santa hand photograph */
+#arrival .santa-hand-card-stage {
+  position: relative;
+  width: 100%;
+  max-width: 1160px;
+  aspect-ratio: 16 / 9;
+  margin: 0 auto;
+  overflow: visible;
+  background: #FFFFFF;
+}
+
+#arrival .santa-hand-card-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* TEXT ON THE BLANK CARD */
+#arrival .santa-card-message {
+  position: absolute;
+  z-index: 3;
+  top: 27%;
+  left: 59%;
+  display: flex;
+  width: 26%;
+  height: 36%;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 5px;
+  transform: rotate(-.5deg);
+  text-align: center;
+  animation: santa-note-appear 1s ease both;
+}
+
+#arrival .santa-card-kicker {
+  margin: 0 0 7px;
+  color: #A52432;
+  font-family: "DM Sans", sans-serif;
+  font-size: clamp(6px, .7vw, 9px);
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+/* Deseo typography */
+#arrival #arrivalTitle {
+  max-width: 100%;
+  margin: 0;
+  color: #334B35 !important;
+  font-family: "deseo-medium", sans-serif !important;
+  font-size: clamp(18px, 2.2vw, 27px) !important;
+  font-weight: 400 !important;
+  font-style: normal !important;
+  line-height: 1.08;
+  letter-spacing: 0 !important;
+}
+
+#arrival #arrivalTitle em {
+  color: #A52432 !important;
+  font-family: "deseo-medium", sans-serif !important;
+  font-style: normal !important;
+  font-weight: 400 !important;
+}
+
+#arrival .santa-card-words {
+  max-width: 290px;
+  margin: 8px 0 0;
+  color: #75675A;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(10px, 1vw, 13px);
+  line-height: 1.25;
+}
+
+#arrival .santa-card-signature {
+  margin: 7px 0 0;
+  color: #A52432;
+  font-family: "deseo-medium", sans-serif;
+  font-size: clamp(12px, 1.35vw, 17px);
+}
+
+/* THE WISH INTERACTION BELOW THE PHOTO */
+#arrival .santa-wish-block {
+  width: min(650px, 100%);
+  margin: 12px auto 0;
+  padding: 24px 20px 12px;
+  text-align: center;
+}
+
+#arrival .santa-wish-block h3 {
+  margin: 0;
+  color: #334B35;
+  font-family: "deseo-medium", sans-serif !important;
+  font-size: clamp(29px, 3.3vw, 42px);
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+#arrival .santa-wish-block > p {
+  margin: 7px 0 0;
+  color: #88796B;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 17px;
+}
+
+/* Wish form */
+#arrival .santa-wish-block .wish-form {
+  width: 100%;
+  max-width: 540px;
+  margin: 22px auto 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+
+#arrival .santa-wish-block .wish-form label {
+  display: block;
+  margin: 0 0 8px;
+  color: #A52432 !important;
+  font-family: "DM Sans", sans-serif !important;
+  font-size: 9px !important;
+  font-weight: 700;
+  letter-spacing: .13em !important;
+  text-transform: uppercase;
+}
+
+#arrival .santa-wish-block .wish-entry {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid #D8C8B8;
+}
+
+#arrival .santa-wish-block .wish-entry input {
+  min-width: 0;
+  flex: 1;
+  padding: 11px 5px;
+  border: 0;
+  color: #514337 !important;
+  background: transparent !important;
+  font-family: "Cormorant Garamond", Georgia, serif !important;
+  font-size: 18px !important;
+}
+
+#arrival .santa-wish-block .wish-entry input::placeholder {
+  color: #A99A8A !important;
+}
+
+#arrival .santa-wish-block .wish-entry button {
+  flex: 0 0 auto;
+  padding: 11px 20px;
+  border: 0;
+  border-radius: 50px;
+  color: #FFFFFF !important;
+  background: #A52432 !important;
+  font-family: "deseo-medium", sans-serif !important;
+  font-size: 14px !important;
+  font-weight: 400 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+  cursor: pointer;
+  transition: background .2s ease, transform .2s ease;
+}
+
+#arrival .santa-wish-block .wish-entry button:hover {
+  background: #7F1C28 !important;
+  transform: translateY(-2px);
+}
+
+#arrival .santa-wish-block .wish-result {
+  margin: 14px auto 0;
+  padding: 12px 15px;
+  border-left: 2px solid #A52432;
+  color: #334B35;
+  background: #F8F5EF;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 17px;
+}
+
+/* Closing signature */
+#arrival .santa-footer-note {
+  margin: 20px 0 0;
+  color: #A39485;
+  font-family: "DM Sans", sans-serif;
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: .17em;
+}
+
+/* Gentle entrance for Santa's message */
+@keyframes santa-note-appear {
+  from {
+    opacity: 0;
+    transform: translateY(9px) rotate(-.5deg);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) rotate(-.5deg);
+  }
+}
+
+/* MOBILE */
+@media (max-width: 680px) {
+  #arrival.santa-letter-scene {
+    padding: 42px 14px 35px !important;
+  }
+
+  #arrival .santa-letter-eyebrow {
+    margin-bottom: 10px;
+    font-size: 8px;
+  }
+
+  #arrival .santa-hand-card-stage {
+    aspect-ratio: auto;
+  }
+
+  #arrival .santa-hand-card-image {
+    width: 100%;
+    height: auto;
+  }
+
+  /* Move the message below the photograph on narrow screens */
+  #arrival .santa-card-message {
+    position: relative;
+    top: auto;
+    left: auto;
+    width: min(430px, calc(100% - 24px));
+    height: auto;
+    margin: -4px auto 0;
+    padding: 23px 18px;
+    border: 1px solid #E9DFD0;
+    background: #FBF8F2;
+    transform: none;
+  }
+
+  #arrival .santa-card-kicker {
+    font-size: 8px;
+  }
+
+  #arrival #arrivalTitle {
+    font-size: clamp(27px, 7vw, 36px) !important;
+  }
+
+  #arrival .santa-card-words {
+    max-width: 310px;
+    font-size: 15px;
+  }
+
+  #arrival .santa-card-signature {
+    font-size: 18px;
+  }
+
+  #arrival .santa-wish-block {
+    padding: 25px 8px 5px;
+  }
+
+  #arrival .santa-wish-block h3 {
+    font-size: 32px;
+  }
+
+  #arrival .santa-wish-block .wish-entry {
+    flex-direction: column;
+    gap: 10px;
+    border: 0;
+  }
+
+  #arrival .santa-wish-block .wish-entry input {
+    width: 100%;
+    border-bottom: 1px solid #D8C8B8;
+    text-align: center;
+  }
+
+  #arrival .santa-wish-block .wish-entry button {
+    align-self: center;
+  }
+
+  #arrival .santa-footer-note {
+    font-size: 7px;
+    letter-spacing: .1em;
+  }
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  #arrival .santa-card-message {
+    animation: none !important;
+  }
+}
+/* MOVE SANTA'S PICTURE SLIGHTLY LEFT */
+
+#arrival .santa-hand-card-stage {
+  transform: translateX(-160px);
+}
+
+/* Keep centered on mobile */
+@media (max-width: 680px) {
+  #arrival .santa-hand-card-stage {
+    transform: none;
+  }
+}
+/* CENTER EVERYTHING BELOW SANTA'S PHOTO */
+
+#arrival .santa-wish-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  margin: 20px auto 0;
+  text-align: center !important;
+}
+
+#arrival .santa-wish-block h3,
+#arrival .santa-wish-block > p {
+  width: 100%;
+  text-align: center !important;
+}
+
+#arrival .santa-wish-block .wish-form {
+  width: 100%;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  text-align: center;
+}
+
+#arrival .santa-wish-block .wish-form label {
+  display: block;
+  width: 100%;
+  text-align: center !important;
+}
+
+#arrival .santa-wish-block .wish-entry {
+  justify-content: center;
+}
+#arrival .santa-wish-block .wish-entry button {
+  align-self: center;
+}
+
+#arrival .santa-wish-block .wish-result {
+  width: 100%;
+  text-align: center;
+}
+
+#arrival .santa-footer-note {
+  width: 100%;
+  text-align: center;
+}
+/* =================================
+   ANIMATED SANTA GIFT — BOTTOM RIGHT
+   ================================= */
+
+#arrival.santa-letter-scene {
+  position: relative;
+  overflow: hidden;
+}
+
+#arrival .santa-surprise-gift {
+  position: absolute;
+  z-index: 5;
+
+  width: 460px;
+  height: auto;
+
+  right: -95px;
+  bottom: -12px;
+
+  display: block;
+  pointer-events: none;
+}
+
+/* TABLET */
+@media (max-width: 900px) {
+  #arrival .santa-surprise-gift {
+    width: 350px;
+    right: -100px;
+    bottom: -12px;
+  }
+}
+
+/* MOBILE */
+@media (max-width: 680px) {
+  #arrival .santa-surprise-gift {
+    width: 235px;
+    right: -85px;
+    bottom: -8px;
+  }
+}
+
+/* Initial hidden state */
+html.has-scroll-reveals [data-scroll-reveal] {
+  opacity: 0;
+  translate: 0 28px;
+  filter: blur(3px);
+
+  transition:
+    opacity 900ms ease,
+    translate 950ms cubic-bezier(.2,.7,.2,1),
+    filter 900ms ease;
+
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, translate, filter;
+}
+
+/* Fade in from below */
+html.has-scroll-reveals [data-scroll-reveal="up"] {
+  translate: 0 30px;
+}
+
+/* Enter from the left */
+html.has-scroll-reveals [data-scroll-reveal="left"] {
+  translate: -35px 0;
+}
+
+/* Enter from the right */
+html.has-scroll-reveals [data-scroll-reveal="right"] {
+  translate: 35px 0;
+}
+
+/* Gentle visual scale */
+html.has-scroll-reveals [data-scroll-reveal="visual"] {
+  translate: 0 20px;
+  scale: .975;
+}
+
+/* Visible state */
+html.has-scroll-reveals [data-scroll-reveal].is-visible {
+  opacity: 1;
+  translate: 0 0;
+  scale: 1;
+  filter: blur(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.has-scroll-reveals [data-scroll-reveal] {
+    opacity: 1 !important;
+    translate: none !important;
+    scale: 1 !important;
+    filter: none !important;
+    transition: none !important;
+  }
+}
+
+
+/* RAWGRAPHS 2.1 — INTERACTIVE HOTSPOTS (visual chart remains unchanged) */
+.snowfall-figure-interactive {
+  position: relative;
+  overflow: visible;
+  line-height: 0;
+}
+
+.snowfall-figure-interactive .snowfall-chart-image {
+  position: relative;
+  z-index: 0;
+}
+
+.chart-point-hotspots {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  pointer-events: none;
+}
+
+.chart-point-hotspot {
+  position: absolute;
+  left: var(--point-x);
+  top: var(--point-y);
+  width: clamp(22px, 4.2%, 36px);
+  aspect-ratio: 1;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  background: transparent;
+  transform: translate(-50%, -50%);
+  cursor: crosshair;
+  pointer-events: auto;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.chart-point-hotspot:hover,
+.chart-point-hotspot:focus-visible,
+.chart-point-hotspot.is-selected {
+  border: 2px solid rgba(51, 75, 53, .72);
+  background: rgba(255, 255, 255, .16);
+  box-shadow: 0 0 0 5px rgba(255, 255, 255, .20), 0 2px 9px rgba(30, 52, 68, .16);
+  outline: none;
+}
+
+.chart-point-tooltip {
+  position: absolute;
+  z-index: 5;
+  left: 50%;
+  top: 8%;
+  display: grid;
+  gap: 2px;
+  min-width: 112px;
+  padding: 9px 12px 8px;
+  border: 1px solid rgba(255, 255, 255, .38);
+  border-radius: 7px;
+  color: #F8F5EF;
+  background: rgba(35, 61, 76, .96);
+  box-shadow: 0 7px 20px rgba(24, 42, 53, .20);
+  font-family: "DM Sans", Arial, sans-serif;
+  font-size: 11px;
+  line-height: 1.35;
+  text-align: left;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate(-50%, -105%);
+  transition: opacity 140ms ease, visibility 140ms ease;
+  white-space: nowrap;
+}
+
+.chart-point-tooltip.is-visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+.chart-tooltip-year {
+  color: #F0D58E;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.chart-tooltip-value {
+  color: #F8F5EF;
+  font-size: 10px;
+}
+
+@media (max-width: 680px) {
+  .chart-point-hotspot {
+    width: clamp(22px, 5.6%, 30px);
+  }
+  .chart-point-tooltip {
+    min-width: 104px;
+    padding: 7px 9px;
+    font-size: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chart-point-tooltip { transition: none; }
+}

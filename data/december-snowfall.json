@@ -1,0 +1,22 @@
+{
+  "title": "Average December total new snowfall in selected Colorado places",
+  "unit": "inches",
+  "period": "1991-2020 climate normals",
+  "metric": "Average total new snowfall during December",
+  "source": "Current Results, Average Snowfall for Colorado in December; source reference: NOAA National Centers for Environmental Information (NCEI) Climate Normals.",
+  "source_url": "https://www.currentresults.com/Weather/Colorado/snowfall-december.php",
+  "official_normals_url": "https://www.ncei.noaa.gov/products/land-based-station/us-climate-normals",
+  "places": [
+    {"name":"Steamboat Springs","region":"Mountain Country","inches":35.8},
+    {"name":"Breckenridge","region":"Mountain Country","inches":23.8},
+    {"name":"Leadville","region":"Mountain Country","inches":17.6},
+    {"name":"Durango","region":"Mountain Country","inches":13.0},
+    {"name":"Aspen","region":"Mountain Country","inches":27.5},
+    {"name":"Boulder","region":"Front Range","inches":13.0},
+    {"name":"Estes Park","region":"Front Range","inches":12.7},
+    {"name":"Fort Collins","region":"Front Range","inches":7.5},
+    {"name":"Denver","region":"Front Range","inches":6.6},
+    {"name":"Colorado Springs","region":"Front Range","inches":4.1}
+  ],
+  "transformation": "The chart filters the selected locations by region and plots the published average December snowfall total in inches. No unit conversion, normalization, aggregation, or interpolation is applied."
+}

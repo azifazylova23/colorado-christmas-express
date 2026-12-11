@@ -1,0 +1,578 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="A little illustrated Christmas train story that winds through the snowy Colorado mountains.">
+  <title>The Colorado Christmas Express — A Winter Storybook</title>
+  <link rel="stylesheet" href="https://use.typekit.net/qmc3qlt.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style-map.css">
+<script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@observablehq/plot@0.6.17/dist/plot.umd.min.js"></script>  <script src="script-map.js?v=20261208-train-follow-fix" defer></script>
+
+<style id="christmas-scroll-fade-in">
+  /* Gentle fade-in for story elements as they enter the viewport. */
+  html.scroll-fade-ready [data-scroll-fade] {
+    opacity: 0 !important;
+    translate: 0 22px !important;
+    transition:
+      opacity 760ms ease-out,
+      translate 760ms cubic-bezier(.2, .7, .2, 1) !important;
+    transition-delay: var(--scroll-fade-delay, 0ms) !important;
+    will-change: opacity, translate;
+  }
+
+  html.scroll-fade-ready [data-scroll-fade].scroll-fade-in {
+    opacity: 1 !important;
+    translate: 0 0 !important;
+  }
+</style>
+
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to the story</a>
+  <canvas id="snowCanvas" class="snow-canvas" aria-hidden="true"></canvas>
+
+  <main id="main" tabindex="-1">
+    <div class="rail-system" id="railSystem" aria-hidden="true">
+      <svg class="rail-svg" id="railSvg" viewBox="0 0 1440 6000" preserveAspectRatio="none">
+        <path class="rail-shadow" id="railShadow" d=""></path>
+        <path class="rail-sleepers" id="railSleepers" d=""></path>
+        <path class="rail-line" id="railLeft" d=""></path>
+        <path class="rail-line" id="railRight" d=""></path>
+        <path class="rail-guide" id="railLine" d=""></path>
+      </svg>
+      
+        <!-- This is the supplied custom side-view train SVG, recolored for the new storybook palette. -->
+        <div class="train-marker" id="pageTrain">
+    <img
+        src="assets/train-illustration copy.svg"
+        alt=""
+        aria-hidden="true">
+      </div>
+
+      <!-- New Adobe Stock helpers, placed around the five railway stops. -->
+      <div class="rail-elf-layer" aria-hidden="true">
+        <img class="rail-elf rail-elf--tree" src="assets/route-elves/elf-tree-helper.png" data-rail-target="durango" data-rail-x="1135" data-rail-fraction="0.53" data-rail-side="right" data-rail-gap="24" alt="" decoding="async">
+        <img class="rail-elf rail-elf--carolers" src="assets/route-elves/elf-carolers.png" data-rail-target="rockwood" data-rail-x="1125" data-rail-fraction="0.53" data-rail-side="right" data-rail-gap="25" alt="" decoding="async">
+        <img class="rail-elf rail-elf--gifts" src="assets/route-elves/elf-gift-stack.png" data-rail-target="cascade" data-rail-x="1280" data-rail-fraction="0.53" data-rail-side="left" data-rail-gap="40" alt="" decoding="async">
+<img
+  class="rail-elf rail-elf--wrapping"
+  src="assets/route-elves/elf-gift-wrapper.png"
+  data-rail-target="northPoleStop"
+  data-rail-x="1175"
+  data-rail-fraction="0.88"
+  data-rail-side="right"
+  data-rail-gap="18"
+  alt=""
+  decoding="async">
+      </div>
+    </div>
+    <section class="chapter hero" id="beginning">
+ <div class="hero-video-wrap">
+        <video
+          class="hero-video"
+          autoplay
+          muted
+          loop
+          playsinline
+          preload="metadata"
+          aria-label="Animated winter landscape with snowy Colorado mountains, evergreen forests, and a small village">
+          <source src="assets/colorado-winter-homepage.mp4" type="video/mp4">
+        </video>
+
+<div class="winter-title-overlay">
+  <h2>Beneath the<br>Winter Stars</h2>
+  <p>A little journey through the snowy heart of Colorado</p>
+</div>
+
+      </div>
+    
+      <div class="hero-snowdrift" aria-hidden="true"></div>
+    </section>
+<section class="chapter forest-scene winter-train-scene" id="forest" aria-label="A snowy pine forest under a winter sky">
+  <video class="winter-forest-video" autoplay muted loop playsinline preload="metadata"
+         poster="assets/winter-forest-poster.jpg" aria-hidden="true">
+    <source src="assets/winter-forest-background.mp4" type="video/mp4">
+  </video>
+
+  <div class="winter-scene-shade" aria-hidden="true"></div>
+
+
+  <div class="crossing-scene-caption">
+    <h2>The journey begins.</h2>
+    <p>Follow the rails beneath the moon, past the glowing city and snow-covered pines.</p>
+  </div>
+</section>
+<br>
+<br>
+<br>
+<br>
+    <!-- CHAPTER 03 — COLORADO STOPS -->
+    <section class="chapter stops-scene" id="stops" aria-labelledby="stopsTitle">
+        <img
+          class="stops-sleigh"
+          src="assets/santa-sleigh-banner.svg"
+          alt=""
+          aria-hidden="true">
+      <div class="stops-heading story-copy">
+              <h2 id="stopsTitle">Little places<br>with big stories.</h2>
+              <p>A storybook inspired by the historic Durango &amp; Silverton line, its mountain landmarks, and Durango's seasonal Polar Express ride.</p>
+            </div>
+        <br class="stop-divider" aria-hidden="true">
+                <br class="stop-divider" aria-hidden="true">
+
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+<section class="route-map-panel snowfall-rail-panel" aria-labelledby="routeMapTitle">
+  <div class="route-map-intro">
+    <h3 id="routeMapTitle">One railway.<br><em>A winter of snowfall.</em></h3>
+  </div>
+
+  
+<div class="snowfall-data bollinger-data">
+
+  <div class="bollinger-heading">
+    <span>ANNUAL SNOWFALL</span>
+    <span class="bollinger-period">1992–2010</span>
+  </div>
+
+  <figure class="snowfall-figure snowfall-figure-interactive">
+    <img
+      src="assets/snowfall-chart.svg"
+      alt="Scatter plot showing annual snowfall in inches in Durango, Colorado, from 1992 to 2010. Select or hover over a dot to explore its year and approximate snowfall."
+      class="snowfall-chart-image">
+    <div class="chart-point-hotspots" aria-label="Interactive data points">
+      <button class="chart-point-hotspot" type="button"
+        style="--point-x:12.5%; --point-y:31.6%"
+        data-year="1993" data-inches="94"
+        aria-label="1993, approximately 94 inches of snowfall"
+        aria-pressed="false"></button>
+      <button class="chart-point-hotspot" type="button"
+        style="--point-x:17.4%; --point-y:57.2%"
+        data-year="1994" data-inches="53"
+        aria-label="1994, approximately 53 inches of snowfall"
+        aria-pressed="false"></button>
+      <button class="chart-point-hotspot" type="button"
+        style="--point-x:22.3%; --point-y:58.7%"
+        data-year="1995" data-inches="51"
+        aria-label="1995, approximately 51 inches of snowfall"
+        aria-pressed="false"></button>
+      <button class="chart-point-hotspot" type="button"
+        style="--point-x:27.1%; --point-y:53.4%"
+        data-year="1996" data-inches="59"
+        aria-label="1996, approximately 59 inches of snowfall"
+        aria-pressed="false"></button>
+      <button class="chart-point-hotspot" type="button"
+        style="--point-x:32.1%; --point-y:16.0%"
+        data-year="1997" data-inches="119"
+        aria-label="1997, approximately 119 inches of snowfall"
+        aria-pressed="false"></button>
+      <button class="chart-point-hotspot" type="button"
+        style="--point-x:37.0%; --point-y:63.1%"
+        data-year="1998" data-inches="43"
+        aria-label="1998, approximately 43 inches of snowfall"
+        aria-pressed="false"></button>
+      <button class="chart-point-hotspot" type="button"
+        style="--point-x:41.8%; --point-y:68.1%"
+        data-year="1999" data-inches="35"
+        aria-label="1999, approximately 35 inches of snowfall"
+        aria-pressed="false"></button>
+      <button class="chart-point-hotspot" type="button"
+        style="--point-x:46.8%; --point-y:56.7%"
+        data-year="2000" data-inches="54"
+        aria-label="2000, approximately 54 inches of snowfall"
+        aria-pressed="false"></button>
+      <button class="chart-point-hotspot" type="button"
+        style="--point-x:51.7%; --point-y:28.5%"
+        data-year="2001" data-inches="100"
+        aria-label="2001, approximately 100 inches of snowfall"
+        aria-pressed="false"></button>
+      <button class="chart-point-hotspot" type="button"
+        style="--point-x:56.5%; --point-y:76.4%"
+        data-year="2002" data-inches="22"
+        aria-label="2002, approximately 22 inches of snowfall"
+        aria-pressed="false"></button>
+      <button class="chart-point-hotspot" type="button"
+        style="--point-x:61.5%; --point-y:70.0%"
+        data-year="2003" data-inches="32"
+        aria-label="2003, approximately 32 inches of snowfall"
+        aria-pressed="false"></button>
+      <button class="chart-point-hotspot" type="button"
+        style="--point-x:66.3%; --point-y:44.1%"
+        data-year="2004" data-inches="74"
+        aria-label="2004, approximately 74 inches of snowfall"
+        aria-pressed="false"></button>
+      <button class="chart-point-hotspot" type="button"
+        style="--point-x:71.3%; --point-y:59.2%"
+        data-year="2005" data-inches="49"
+        aria-label="2005, approximately 49 inches of snowfall"
+        aria-pressed="false"></button>
+      <button class="chart-point-hotspot" type="button"
+        style="--point-x:76.2%; --point-y:57.2%"
+        data-year="2006" data-inches="53"
+        aria-label="2006, approximately 53 inches of snowfall"
+        aria-pressed="false"></button>
+      <button class="chart-point-hotspot" type="button"
+        style="--point-x:81.1%; --point-y:68.8%"
+        data-year="2007" data-inches="34"
+        aria-label="2007, approximately 34 inches of snowfall"
+        aria-pressed="false"></button>
+      <button class="chart-point-hotspot" type="button"
+        style="--point-x:86.1%; --point-y:13.2%"
+        data-year="2008" data-inches="124"
+        aria-label="2008, approximately 124 inches of snowfall"
+        aria-pressed="false"></button>
+      <button class="chart-point-hotspot" type="button"
+        style="--point-x:90.5%; --point-y:61.9%"
+        data-year="2009" data-inches="45"
+        aria-label="2009, approximately 45 inches of snowfall"
+        aria-pressed="false"></button>
+      <button class="chart-point-hotspot" type="button"
+        style="--point-x:95.2%; --point-y:31.6%"
+        data-year="2010" data-inches="94"
+        aria-label="2010, approximately 94 inches of snowfall"
+        aria-pressed="false"></button>
+    </div>
+    <div class="chart-point-tooltip" role="status" aria-live="polite" aria-hidden="true">
+      <strong class="chart-tooltip-year"></strong>
+      <span class="chart-tooltip-value"></span>
+    </div>
+  </figure>
+
+  <div class="chart-readout">
+
+    <div>
+      <small>DURANGO, COLORADO</small>
+      <strong>19 years of snowfall</strong>
+      <p>Each point represents the recorded annual snowfall for one year.</p>
+    </div>
+  </div>
+
+  <p class="data-note">
+   
+    <a href="https://www.ncei.noaa.gov/products/land-based-station/global-historical-climatology-network-daily"
+       target="_blank" rel="noopener">NOAA GHCN-Daily</a>.
+  </p>
+
+</div>
+
+</section>
+
+
+     
+<div class="stop-list">
+
+  <!-- STOP 01 — DURANGO -->
+  <article class="stop-row stop-left" id="durango" data-rail-x="330" aria-labelledby="durangoTitle">
+    <div class="stop-number">STOP <strong>01</strong></div>
+
+    <div class="stop-copy">
+      <p class="stop-kicker">THE OLD DEPOT</p>
+      <h3 id="durangoTitle">Durango</h3>
+      <p>The journey begins at the historic depot, where iron rails meet the old mountain town. Here, the first whistle feels like an invitation to travel back in time.</p>
+      <button class="stop-unfold" type="button" aria-expanded="false" aria-controls="durangoNote">Unfold the note</button>
+      <p class="stop-note" id="durangoNote" hidden>
+        The railroad arrived in Durango on August 5, 1881. What began as a route built to carry precious metals from the San Juan Mountains became one of Colorado's most memorable railway journeys.
+        <a href="https://durangotrain.com/history/" target="_blank" rel="noopener">Railroad history</a>
+      </p>
+    </div>
+
+    <div class="durango-winter-illustration" aria-hidden="true">
+      <object data="assets/christmas tree.svg" type="image/svg+xml" tabindex="-1"></object>
+    </div>
+  </article>
+
+  <br class="stop-divider" aria-hidden="true">
+  <br class="stop-divider" aria-hidden="true">
+  <br class="stop-divider" aria-hidden="true">
+
+  <!-- STOP 02 — ANIMAS RIVER -->
+  <article class="stop-row stop-right" id="animas" data-rail-x="1110" aria-labelledby="animasTitle">
+    <div class="stop-number">STOP <strong>02</strong></div>
+
+    <div class="animas-eagle-illustration" aria-hidden="true">
+      <object data="assets/christmas tree.svg" type="image/svg+xml" tabindex="-1"></object>
+    </div>
+
+    <div class="stop-copy">
+      <p class="stop-kicker">THE RIVER BESIDE THE RAILS</p>
+      <h3 id="animasTitle">The Animas River</h3>
+      <p>The train follows the river through the San Juan Mountains. In winter, the water winds between snow-covered banks, dark evergreens, and quiet canyon walls.</p>
+      <button class="stop-unfold" type="button" aria-expanded="false" aria-controls="animasNote">Unfold the note</button>
+      <p class="stop-note" id="animasNote" hidden>
+        The railroad describes the Animas as one of the last free-flowing rivers in the western United States. Its route follows the river through some of southwest Colorado's most striking canyon scenery.
+        <a href="https://durangotrain.com/ride-us/route/" target="_blank" rel="noopener">Explore the route</a>
+      </p>
+    </div>
+  </article>
+
+  <br class="stop-divider" aria-hidden="true">
+  <br class="stop-divider" aria-hidden="true">
+  <br class="stop-divider" aria-hidden="true">
+
+  <!-- STOP 03 — ROCKWOOD -->
+  <article class="stop-row stop-left" id="rockwood" data-rail-x="330" aria-labelledby="rockwoodTitle">
+    <div class="stop-number">STOP <strong>03</strong></div>
+
+    <div class="rockwood-tree-illustration" aria-hidden="true">
+      <img src="assets/christmas tree.svg" alt="">
+    </div>
+
+    <div class="stop-copy">
+      <p class="stop-kicker">THE EDGE OF THE WILDERNESS</p>
+      <h3 id="rockwoodTitle">Rockwood</h3>
+      <p>The railway leaves the familiar roads behind. Beyond Rockwood, the tracks enter a remote mountain landscape where the canyon grows quieter and the wilderness takes over.</p>
+      <button class="stop-unfold" type="button" aria-expanded="false" aria-controls="rockwoodNote">Unfold the note</button>
+      <p class="stop-note" id="rockwoodNote" hidden>
+        Rockwood Station marks the last point of highway access between Durango and Silverton. Beyond it, the railway enters a designated wilderness area with no motorized road access.
+        <a href="https://durangotrain.com/ride-us/route/" target="_blank" rel="noopener">Explore the railway route</a>
+      </p>
+    </div>
+  </article>
+
+  <br class="stop-divider" aria-hidden="true">
+  <br class="stop-divider" aria-hidden="true">
+  <br class="stop-divider" aria-hidden="true">
+
+  <!-- STOP 04 — CASCADE CANYON -->
+  <article class="stop-row stop-left" id="cascade" data-rail-x="330" aria-labelledby="cascadeTitle">
+    <div class="stop-number">STOP <strong>04</strong></div>
+
+    <div class="cascade-tree-illustration" aria-hidden="true">
+      <img src="assets/christmas%20tree.svg" alt="">
+    </div>
+
+    <div class="stop-copy">
+      <p class="stop-kicker">THE WINTER TURNAROUND</p>
+      <h3 id="cascadeTitle">Cascade Canyon</h3>
+      <p>Beyond the river bends, the trees open into a tucked-away winter landscape. The train rests for a little while, surrounded by the hush of the canyon.</p>
+      <button class="stop-unfold" type="button" aria-expanded="false" aria-controls="cascadeNote">Unfold the note</button>
+      <p class="stop-note" id="cascadeNote" hidden>
+        On winter excursions, the Durango & Silverton train travels 26 miles each way to Cascade Station. The winter trip follows the Animas River and offers time to take in the canyon before returning to Durango.
+        <a href="https://durangotrain.com/excursions/cascade-canyon-winter-train/" target="_blank" rel="noopener">Winter train details</a>
+      </p>
+    </div>
+  </article>
+
+  <br class="stop-divider" aria-hidden="true">
+  <br class="stop-divider" aria-hidden="true">
+  <br class="stop-divider" aria-hidden="true">
+
+  <!-- STOP 05 — THE NORTH POLE -->
+  <article class="stop-row stop-right" id="northPoleStop" data-rail-x="1110" aria-labelledby="northPoleStopTitle">
+    <div class="stop-number">STOP <strong>05</strong></div>
+
+    <div class="stop-copy">
+      <p class="stop-kicker">SANTA'S WORKSHOP</p>
+      <h3 id="northPoleStopTitle">The North Pole</h3>
+      <p>Beyond the snowy pines, a little village begins to glow. Warm golden windows light the snow, the elves are busy in the workshop, and Santa is waiting for the train.</p>
+      <button class="stop-unfold" type="button" aria-expanded="false" aria-controls="northPoleStopNote">Unfold the note</button>
+      <p class="stop-note" id="northPoleStopNote" hidden>
+        Durango's seasonal Polar Express ride travels to a North Pole display filled with holiday lights. Santa and his elves welcome the train, and Santa visits each coach on the return journey to Durango. The workshop is our storybook interpretation of this magical setting.
+        <a href="https://durangotrain.com/events/the-polar-express-train-ride/" target="_blank" rel="noopener">Discover the Polar Express</a>
+      </p>
+    </div>
+
+    <div class="north-pole-workshop-illustration" aria-hidden="true">
+      <img src="assets/house.svg" alt="" loading="lazy" decoding="async">
+    </div>
+  </article>
+
+</div>
+    </section>
+
+
+<!-- CHAPTER 06 — SANTA'S FINAL NOTE -->
+
+<section class="chapter arrival-scene santa-letter-scene"
+         id="arrival"
+         aria-labelledby="arrivalTitle">
+
+  <div class="santa-letter-inner">
+
+    
+
+    <!-- SANTA HOLDING THE MESSAGE CARD -->
+    <div class="santa-hand-card-stage">
+
+      <img
+        class="santa-hand-card-image"
+        src="assets/santa-hand-card-wide.webp"
+        alt="Santa's white-gloved hand holding a Christmas message card">
+
+      <!-- MESSAGE PLACED DIRECTLY ON THE BLANK CARD -->
+      <div class="santa-card-message">
+
+        <h2 id="arrivalTitle">
+          May your winter
+          <br>
+          <em>be filled with wonder.</em>
+        </h2>
+
+        <p class="santa-card-words">
+          May your heart be warm, your days be merry,
+          and the magic of Christmas stay with you
+          all year long.
+        </p>
+
+        <p class="santa-card-signature">
+          With love, Santa ♡
+        </p>
+    </div>
+
+    <!-- VISITOR'S CHRISTMAS WISH -->
+    <div class="santa-wish-block">
+
+      <h3>Before you go...</h3>
+
+      <p>
+        Leave a little wish for someone else to find.
+      </p>
+
+      <form class="wish-form" id="wishForm">
+
+        <div class="wish-entry">
+
+          <input
+            id="wishInput"
+            name="wish"
+            type="text"
+            maxlength="110"
+            placeholder="type your wish..."
+            required>
+
+          <button type="submit">
+            Send your wish
+          </button>
+
+        </div>
+
+      </form>
+
+      <div
+        class="wish-result"
+        id="wishResult"
+        role="status"
+        aria-live="polite"
+        hidden>
+      </div>
+
+    </div>
+
+  </div>
+<!-- ANIMATED CHRISTMAS GIFT -->
+<img
+  class="santa-surprise-gift"
+  src="assets/santa-surprise-gift.svg"
+  alt=""
+  aria-hidden="true">
+</section>
+
+
+
+  </main>
+
+  <footer class="site-footer">
+   
+  </footer>
+  
+
+<script id="christmas-scroll-fade-in-script">
+(() => {
+  "use strict";
+
+  // These selectors match elements that already exist in this page.
+  // The train, railway, and section layout are not changed.
+  const revealGroups = [
+    ["#beginning .winter-title-overlay", 0],
+    ["#forest .crossing-scene-caption", 0],
+    ["#stops .stops-heading", 0],
+    ["#stops .stops-sleigh", 0],
+    ["#stops .route-map-panel", 0],
+    ["#stops .snowfall-data", 0],
+    ["#stops .stop-row", 120],
+    ["#arrival .santa-hand-card-stage", 0],
+    ["#arrival .santa-wish-block", 0],
+    ["#arrival .santa-surprise-gift", 0]
+  ];
+
+  const revealElements = new Set();
+
+  revealGroups.forEach(([selector, staggerDelay]) => {
+    document.querySelectorAll(selector).forEach((element, index) => {
+      if (revealElements.has(element)) return;
+      revealElements.add(element);
+      element.setAttribute("data-scroll-fade", "");
+      if (staggerDelay) {
+        element.style.setProperty(
+          "--scroll-fade-delay",
+          `${index * staggerDelay}ms`
+        );
+      }
+    });
+  });
+
+  if (!revealElements.size) {
+    console.warn("[Christmas Express] Fade-in: no matching elements found.");
+    return;
+  }
+
+  // Only hide elements after all targets have been found and prepared.
+  // If this script is unavailable, the page remains fully visible.
+  document.documentElement.classList.add("scroll-fade-ready");
+  void document.documentElement.offsetHeight;
+
+  let framePending = false;
+
+  function revealElementsNearViewport() {
+    const triggerLine = window.innerHeight * 0.90;
+
+    revealElements.forEach((element) => {
+      if (element.classList.contains("scroll-fade-in")) return;
+
+      const top = element.getBoundingClientRect().top;
+      if (top < triggerLine) {
+        element.classList.add("scroll-fade-in");
+      }
+    });
+  }
+
+  function scheduleRevealCheck() {
+    if (framePending) return;
+    framePending = true;
+    window.requestAnimationFrame(() => {
+      framePending = false;
+      revealElementsNearViewport();
+    });
+  }
+
+  // A simple scroll listener is used instead of IntersectionObserver so
+  // the effect also works in browsers or preview panes that lack it.
+  window.addEventListener("scroll", scheduleRevealCheck, { passive: true });
+  window.addEventListener("resize", scheduleRevealCheck, { passive: true });
+  window.addEventListener("pageshow", scheduleRevealCheck);
+  window.addEventListener("load", scheduleRevealCheck, { once: true });
+
+  // Reveal elements already on screen as soon as the page is ready.
+  revealElementsNearViewport();
+
+  console.info(
+    `[Christmas Express] Scroll fade-in is active for ${revealElements.size} elements.`
+  );
+})();
+</script>
+
+</body>
+</html>

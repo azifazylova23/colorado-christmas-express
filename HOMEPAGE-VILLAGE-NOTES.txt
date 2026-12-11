@@ -1,0 +1,6 @@
+Homepage village integration
+- The deer illustration is replaced by a layered village scene.
+- The existing page-wide animated train and rail system are preserved.
+- The village uses a mountain SVG, a forest silhouette, a transparent village PNG, and a foreground SVG.
+- The ticket control (#unfoldTicket) is included for the existing script.js interaction.
+- Keep index.html, style.css, script.js, assets/, and data/ together.
